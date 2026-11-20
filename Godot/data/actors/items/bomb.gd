@@ -1,39 +1,34 @@
 extends Action
 
+## Time in the "Bomb" animation when the explosion starts.
+const EXPLODE_AT: float = 4.0
+## LADX resets the fuse to $A0 frames on a throw and explodes at $18, so a
+## thrown bomb gets at least 136 frames (~2.27s) before it goes off.
+const THROWN_FUSE: float = (0xA0 - 0x18) / 60.0
+
 var target_cell_position: Vector2i:
   get:
-    var user_cell: Vector2 = user.position
-
-    match user.sprite_direction:
-      "Left":
-        return user_cell + Vector2(-12, 0)
-      "Right":
-        return user_cell + Vector2(12, 0)
-      "Up":
-        return user_cell + Vector2(0, -12)
-      "Down":
-        return user_cell + Vector2(0, 12)
-    return user_cell
+    return user.position + user.move_direction * 12
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var liftable: Liftable = $Liftable
 
 
-func _process(_delta: float) -> void:
-  pass
-
-
 func activate(u: Actor) -> void:
   user = u
   actor_type = user.actor_type
-  u.on_hit.connect(queue_free)
+  liftable.thrown.connect(_on_thrown)
   position = target_cell_position
-  liftable.carry_position.connect(set_position)
-  liftable.throw_position.connect(
-    func(offset: Vector2) -> void: set_global_position(position + offset)
-  )
 
   anim.play("Bomb")
+
+
+func _on_thrown() -> void:
+  # Top the fuse up to THROWN_FUSE, but never shorten it. Your placed fuse
+  # is longer than LADX's, so a quick throw shouldn't make it explode sooner.
+  var reset_to: float = EXPLODE_AT - THROWN_FUSE
+  if anim.current_animation_position > reset_to:
+    anim.seek(reset_to, true)
 
 
 func _on_explosion_started() -> void:
@@ -42,7 +37,8 @@ func _on_explosion_started() -> void:
   var player: Player = user as Player
   if player != null:
     player._on_can_bomb_again.call()
-    player._clear_carrying_flag.call()
+    if player.carrying == liftable:
+      player._clear_carrying_flag.call()
 
 
 func _on_explosion_finished() -> void:
@@ -52,8 +48,7 @@ func _on_explosion_finished() -> void:
 func _on_body_entered(body: Object) -> void:
   var map: Map = body as Map
   if map != null:
-    var cell: Vector2i = map.local_to_map(target_cell_position)
-    map.slash(cell)
+    map.slash(map.local_to_map(map.to_local(global_position)))
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

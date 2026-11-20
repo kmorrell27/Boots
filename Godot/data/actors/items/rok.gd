@@ -24,5 +24,8 @@ func cleanup() -> void:
 
 func bounce() -> void:
   if (!bounced):
+    set_collision_layer_value(2, true)
+    set_collision_layer_value(3, false)
+    actor_type = "Player"
     velocity = velocity * -1
     bounced = true

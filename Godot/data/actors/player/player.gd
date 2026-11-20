@@ -1,6 +1,24 @@
 class_name Player
 extends Actor
 
+const DOUBLE_TAP_WINDOW_MS: int = 200
+const ROLL_TIME: float = 0.3
+const JUMP_HEIGHT: float = 16.0
+const TAP_DIRECTIONS: Dictionary = {
+  "left": Vector2.LEFT,
+  "right": Vector2.RIGHT,
+  "up": Vector2.UP,
+  "down": Vector2.DOWN,
+}
+const SHIELD_OFFSETS: Dictionary = {
+  Vector2.LEFT: Vector2(1, -9),
+  Vector2.RIGHT: Vector2(18, -9),
+  Vector2.UP: Vector2(-9, -17),
+  Vector2.DOWN: Vector2(-9, -3),
+}
+# Pressing any of these drops the shield.
+const ITEM_BUTTONS: Array[String] = ["a", "b", "x", "y", "l"]
+
 var boots: PackedScene = preload("res://data/actors/items/boots.tscn")
 var bomb: PackedScene = preload("res://data/actors/items/bomb.tscn")
 var arrow: PackedScene = preload("res://data/actors/items/arrow.tscn")
@@ -13,144 +31,105 @@ var input_direction: Vector2 = Vector2.ZERO:
 var elevation: float = 0.0
 var jump_peaked: bool = false
 var last_safe_position: Vector2
-var drown_instantiated: bool = false
 var can_shoot_again: bool = true
 var can_bomb_again: bool = true
 var carrying: Liftable = null
 var push_timer: float = 0.0
-var roll_timer: float = 0.0
 var show_shield: bool = false
-var is_rolling: bool = false
 var roll_dir: Vector2 = Vector2.ZERO
+var _last_tap_ms: int = -DOUBLE_TAP_WINDOW_MS
 
 @onready var shadow: Sprite2D = $Shadow
 @onready var shield_collider: CollisionShape2D = $ShieldCollider
 
 
-func _physics_process(delta: float) -> void:
-  _state_process(delta)
+func _ready() -> void:
+  super._ready()
+  ray.set_collision_mask_value(4, true) # Liftables
 
 
+# Double-tapping the direction you're facing starts a roll.
 func _unhandled_input(event: InputEvent) -> void:
-  if (event.is_action_pressed("ui_left", false)):
-    if (sprite_direction == "Left"):
-      if (is_rolling):
-        roll_dir = Vector2.LEFT
+  for action: String in TAP_DIRECTIONS:
+    if event.is_action_pressed(action, false):
+      var dir: Vector2 = TAP_DIRECTIONS[action]
+      var now: int = Time.get_ticks_msec()
+      if (
+        current_state == state_default
+        and dir == move_direction
+        and now - _last_tap_ms < DOUBLE_TAP_WINDOW_MS
+      ):
+        roll_dir = dir
         _change_state(state_rolling)
-    is_rolling = true
-    get_tree().create_timer(0.2).timeout.connect(_stop_roll)
-  if (event.is_action_pressed("ui_right", false)):
-    if (sprite_direction == "Right"):
-      if (is_rolling):
-        roll_dir = Vector2.RIGHT
-        _change_state(state_rolling)
-    is_rolling = true
-    get_tree().create_timer(0.2).timeout.connect(_stop_roll)
-  if (event.is_action_pressed("ui_up", false)):
-    if (sprite_direction == "Up"):
-      if (is_rolling):
-        roll_dir = Vector2.UP
-        _change_state(state_rolling)
-    is_rolling = true
-    get_tree().create_timer(0.2).timeout.connect(_stop_roll)
-  if (event.is_action_pressed("ui_down", false)):
-    if (sprite_direction == "Down"):
-      if (is_rolling):
-        roll_dir = Vector2.DOWN
-        _change_state(state_rolling)
-    is_rolling = true
-    get_tree().create_timer(0.2).timeout.connect(_stop_roll)
+      _last_tap_ms = now
 
 
-func state_rolling(delta: float) -> void:
+func hit(amount: float, pos: Vector2) -> void:
+  # Taking damage makes you drop whatever you're holding
+  if amount > 0 and carrying:
+    if is_instance_valid(carrying):
+      carrying.drop()
+    carrying = null
+  super.hit(amount, pos)
+
+
+func _change_state(new_state: Callable) -> void:
+  # Rolling speeds up the sprite; make sure it's restored however we leave.
+  sprite.speed_scale = 1
+  super._change_state(new_state)
+
+
+func state_rolling(_delta: float) -> void:
   sprite.speed_scale = 2
   _play_animation("Jump")
   velocity = roll_dir * speed * 2
   move_and_slide()
   _update_sprite_direction(input_direction)
   _check_collisions()
-  roll_timer += delta
-  if (roll_timer >= 0.3):
+  if elapsed_state_time >= ROLL_TIME:
     _change_state(state_default)
-    sprite.speed_scale = 1
-    roll_timer = 0
 
 
 func state_default(delta: float) -> void:
-  velocity = input_direction * speed
-  move_and_slide()
+  _walk()
   _update_sprite_direction(input_direction)
   _check_collisions(push_timer)
 
-  var still_pushing: bool = false
   # Handle animations
-  if velocity:
-    if (
-      is_on_wall()
-      and (
-        (
-          test_move(transform, Vector2.DOWN)
-          and sprite_direction == "Down"
-        )
-        || (
-          test_move(transform, Vector2.UP)
-          and sprite_direction == "Up"
-        )
-        || (
-          test_move(transform, Vector2.RIGHT)
-          and sprite_direction == "Right"
-        )
-        || (
-          test_move(transform, Vector2.LEFT)
-          and sprite_direction == "Left"
-        )
-      )
-    ):
-      _play_animation("Push")
-      push_timer += delta
-      still_pushing = true
-    elif carrying:
-      _play_animation("Carry")
-    else:
-      _play_animation("WalkShield" if show_shield else "Walk")
+  var pushing: bool = (
+    velocity != Vector2.ZERO
+    and is_on_wall()
+    and test_move(transform, move_direction)
+  )
+  if pushing:
+    _play_animation("Push")
+    push_timer += delta
   else:
-    _play_animation(
-      "Carry" if carrying else "StandShield" if show_shield
-      else "Stand",
-    )
-    sprite.stop()
-
-  if (!still_pushing):
     push_timer = 0
+    if carrying:
+      _play_animation("Carry")
+    elif velocity:
+      _play_animation("WalkShield" if show_shield else "Walk")
+    else:
+      _play_animation("StandShield" if show_shield else "Stand")
+    if not velocity:
+      sprite.stop()
 
   # Handle item usage
+  for button: String in ITEM_BUTTONS:
+    if Input.is_action_just_pressed(button):
+      show_shield = false
+      break
+
   if Input.is_action_just_pressed("a"):
-    show_shield = false
-    ## First check for liftable
-    if carrying:
-      if is_instance_valid(carrying):
-        # A bomb could explode in our hands
-        carrying.throw()
-      else:
-        print_debug("Dealwiththis %s", carrying)
-      carrying = null
-    elif _can_lift():
-      # This is side-effects :(
-      pass
-    elif can_bomb_again:
-      _use_item(bomb)
-      can_bomb_again = false
+    _on_a_pressed()
   elif Input.is_action_just_pressed("b"):
-    show_shield = false
     _use_item(feather)
   if Input.is_action_just_pressed("x"):
-    show_shield = false
     _change_state(state_arrow)
   if Input.is_action_just_pressed("y"):
-    show_shield = false
     _use_item(sword)
   if Input.is_action_just_pressed("l"):
-    show_shield = false
     current_action_node = _use_item(boots)
   if Input.is_action_just_pressed("r"):
     current_action_node = _use_item(shield)
@@ -163,25 +142,13 @@ func state_shield(_delta: float) -> void:
   if !Input.is_action_pressed("r"):
     _change_state(state_default)
     return
-  velocity = input_direction * speed
   _play_animation(
-    "StandShieldActive" if input_direction ==
-    Vector2.ZERO else "WalkShieldActive",
+    "StandShieldActive" if input_direction == Vector2.ZERO
+    else "WalkShieldActive",
   )
-  match sprite_direction:
-    "Left":
-      shield_collider.position = Vector2i(1, -9)
-      shield_collider.rotation_degrees = 90
-    "Right":
-      shield_collider.position = Vector2i(18, -9)
-      shield_collider.rotation_degrees = 90
-    "Up":
-      shield_collider.position = Vector2i(-9, -17)
-      shield_collider.rotation = 0
-    "Down":
-      shield_collider.position = Vector2i(-9, -3)
-      shield_collider.rotation = 0
-  move_and_slide()
+  shield_collider.position = SHIELD_OFFSETS[move_direction]
+  shield_collider.rotation_degrees = 90 if move_direction.x != 0 else 0
+  _walk()
 
 
 func state_run(_delta: float) -> void:
@@ -196,17 +163,8 @@ func state_run(_delta: float) -> void:
   _play_animation("Walk")
   velocity = input_direction * speed
   if elapsed_state_time > 1 or charging:
-    if (
-      input_direction != Vector2.ZERO
-      and (
-        (input_direction.x == 0 and move_direction.x != 0) or
-        (input_direction.y == 0 and move_direction.y != 0) or
-        (input_direction.y > 0 and move_direction.y < 0) or
-        (input_direction.y < 0 and move_direction.y > 0) or
-        (input_direction.x < 0 and move_direction.x > 0) or
-        (input_direction.x > 0 and move_direction.x < 0)
-      )
-    ):
+    # Steering away from the run direction cancels the charge
+    if input_direction != Vector2.ZERO and input_direction.dot(move_direction) <= 0:
       charging = false
       # I shouldn't do this but I bet it works
       elapsed_state_time = 0
@@ -218,15 +176,10 @@ func state_run(_delta: float) -> void:
     _update_sprite_direction(input_direction)
   var collided: bool = move_and_slide()
   _check_collisions(push_timer)
-  if collided and elapsed_state_time > 1:
-    var run_collision: KinematicCollision2D = get_last_slide_collision()
-    if run_collision.get_normal() * -1 == move_direction:
-      charging = false
-      _change_state(state_default)
-  # Finally we can jump here. Maybe shield too?
-  # I'm gonna abstract out the jump state logic so I don't have to leave
-  # the running state
-  # Wait maybe that's a bad idea
+  if collided and elapsed_state_time > 1 and _hit_wall_head_on():
+    charging = false
+    _change_state(state_default)
+  # Jumping is handled here so we don't have to leave the running state
   if Input.is_action_just_pressed("b"):
     _use_item(feather)
 
@@ -237,18 +190,13 @@ func state_jump(_delta: float) -> void:
   var jump_speed: int = 2 if elevation < 6 else 1
 
   if not jump_peaked:
-    if elevation - jump_speed <= 16:
-      elevation += jump_speed
-    else:
-      elevation = 16
-      jump_peaked = true
+    elevation = minf(elevation + jump_speed, JUMP_HEIGHT)
+    jump_peaked = elevation >= JUMP_HEIGHT
   else:
     # Save this cliff logic somewhere
     #if (!cliff || (cliff && place_free(x, y))) {
-    if elevation - jump_speed >= 0:
-      elevation -= jump_speed
-    else:
-      elevation = 0
+    elevation = maxf(elevation - jump_speed, 0)
+    if elevation == 0:
       jump_peaked = false
       _change_state(state_run if charging else state_default)
       shadow.visible = false
@@ -258,11 +206,8 @@ func state_jump(_delta: float) -> void:
     _handle_charging_movement()
   else:
     velocity = input_direction * speed
-  var collided: bool = move_and_slide()
-  if collided and charging:
-    var run_collision: KinematicCollision2D = get_last_slide_collision()
-    if run_collision.get_normal() * -1 == move_direction:
-      charging = false
+  if move_and_slide() and charging and _hit_wall_head_on():
+    charging = false
   _update_sprite_direction(input_direction)
 
 
@@ -276,12 +221,10 @@ func state_arrow(_delta: float) -> void:
     sprite.stop()
     if can_shoot_again:
       _use_item(arrow)
-      print_debug("false")
       can_shoot_again = false
     _change_state(state_default)
     return
-  velocity = input_direction * speed
-  move_and_slide()
+  _walk()
 
 
 func state_drown(_delta: float) -> void:
@@ -324,30 +267,48 @@ func _on_can_shoot_again() -> void:
   can_shoot_again = true
 
 
-func _can_lift() -> bool:
+# A: throw what we're holding, otherwise lift, otherwise drop a bomb.
+func _on_a_pressed() -> void:
+  if carrying:
+    if is_instance_valid(carrying):
+      # A bomb could explode in our hands
+      carrying.throw()
+    else:
+      print_debug("Dealwiththis %s", carrying)
+    carrying = null
+  elif not _try_lift() and can_bomb_again:
+    _use_item(bomb)
+    can_bomb_again = false
+
+
+# Lifts whatever Liftable is in front of us. Returns whether it did.
+func _try_lift() -> bool:
   if ray.is_colliding():
     var other: Object = ray.get_collider()
-    if other is Liftable:
+    var liftable: Liftable = other as Liftable
+    if liftable and liftable.can_be_lifted():
       _play_animation("Pull")
-      carrying = other
-      (other as Liftable).lift(self)
+      carrying = liftable
+      liftable.lift(self)
       return true
   return false
 
 
-# Plays an animation from a directioned set.
-# TBH This might not be necessary? And I can just use the one in actor?
+func _walk() -> void:
+  velocity = input_direction * speed
+  move_and_slide()
+
+
+func _hit_wall_head_on() -> bool:
+  return get_last_slide_collision().get_normal() == -move_direction
+
+
+# Facing right with the shield out, the shield is hidden behind the body,
+# so the plain side animations are used.
 func _play_animation(animation: String) -> void:
-  var direction: String = (
-    "Side" if sprite_direction in ["Left", "Right"] else sprite_direction
-  )
-  if (animation == "WalkShield" and sprite_direction == "Right"):
-    sprite.play("WalkSide")
-  elif (animation == "StandShield" and sprite_direction == "Right"):
-    sprite.play("StandSide")
-  else:
-    sprite.play(animation + direction)
-  sprite.flip_h = sprite_direction == "Left"
+  if sprite_direction == "Right" and animation in ["WalkShield", "StandShield"]:
+    animation = animation.trim_suffix("Shield")
+  super._play_animation(animation)
 
 
 func _handle_charging_movement() -> void:
@@ -356,6 +317,3 @@ func _handle_charging_movement() -> void:
     velocity += Vector2(0, input_direction.y * speed)
   elif move_direction.y != 0:
     velocity += Vector2(input_direction.x * speed, 0)
-
-func _stop_roll() -> void:
-  is_rolling = false

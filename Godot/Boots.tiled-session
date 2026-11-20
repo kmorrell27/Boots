@@ -5,33 +5,89 @@
     },
     "activeFile": "Boots/overworld.tmx",
     "expandedProjectPaths": [
-        "Boots",
-        "."
+        ".",
+        "Boots"
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
+        "/home/kmorrell/Downloads/GB_ZeldaLike_Assets/Tiled_Resource/Gameboy_ZeldaLike_Tileset.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.8604
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Buildings.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.2389
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Hilly_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.0572
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/plains_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1.8035
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/2.Indoors/Tiled/indoor_tile.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.3376
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/3.Props/Tiled/Props_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 4.1495
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_1_Tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.9209
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_5_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_6_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_7_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 3.1849
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_2_Tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 2.022
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_3_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 3.2842
+        },
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_4_tiles.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
         "Boots/Dungeon 1.tmx": {
             "scale": 1.9653,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 916.6539459624485,
-                "y": 359.7415152902865
+                "x": 895.7919910446242,
+                "y": 359.9959293746502
             }
         },
         "Boots/NEW Overworld (Default)(v1).tsx": {
             "scaleInDock": 1,
             "scaleInEditor": 2.127
         },
+        "Boots/Overworld.tsx": {
+            "scaleInDock": 1.2428,
+            "scaleInEditor": 1
+        },
         "Boots/PixelPackTOPDOWN8BIT.tsx": {
             "scaleInDock": 2.1896,
             "scaleInEditor": 3
         },
         "Boots/overworld.tmx": {
-            "scale": 1.7631,
-            "selectedLayer": 0,
+            "scale": 2.9929,
+            "selectedLayer": 1,
             "viewCenter": {
-                "x": 2047.813510294368,
-                "y": 1151.9482729283648
+                "x": 2047.846570216178,
+                "y": 1151.5586888970563
             }
         }
     },
@@ -47,15 +103,37 @@
     "openFiles": [
         "Boots/overworld.tmx",
         "Boots/PixelPackTOPDOWN8BIT.tsx",
-        "Boots/Dungeon 1.tmx"
+        "Boots/Dungeon 1.tmx",
+        "Boots/Overworld.tsx",
+        "/home/kmorrell/Downloads/GB_ZeldaLike_Assets/Tiled_Resource/Gameboy_ZeldaLike_Tileset.tsx",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Buildings.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Hilly_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/plains_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/3.Props/Tiled/Props_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_1_Tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_2_Tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_3_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_4_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_5_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_6_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_7_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/2.Indoors/Tiled/indoor_tile.tsj"
     ],
     "project": "Boots.tiled-project",
     "property.type": "string",
     "recentFiles": [
-        "Boots/Dungeon 1.tmx",
-        "Boots/PixelPackTOPDOWN8BIT.tsx",
-        "Boots/overworld.tmx",
-        "Boots/NEW Overworld (Default)(v1).tsx"
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/2.Indoors/Tiled/indoor_tile.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_7_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_6_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_5_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_4_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_3_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/dungeon_2_Tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_1_Tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/3.Props/Tiled/Props_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/plains_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Hilly_tiles.tsj",
+        "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/1.Outdoors/Tiled/Buildings.tsj"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

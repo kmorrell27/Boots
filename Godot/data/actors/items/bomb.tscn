@@ -123,6 +123,8 @@ disabled = true
 [node name="Liftable" type="Area2D" parent="." node_paths=PackedStringArray("sprite", "collision")]
 script = ExtResource("4_hljb0")
 bouncy = true
+throw_speed = 90.0
+throw_lift = 60.0
 sprite = NodePath("../BombSprite")
 collision = NodePath("CollisionShape2D")
 

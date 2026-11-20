@@ -36,7 +36,8 @@ func activate(u: Actor) -> void:
   var player: Player = user as Player
   if player != null:
     player._change_state(player.state_swing)
-  user.connect("on_hit", queue_free)
+  # on_hit passes the user's health, which queue_free doesn't take
+  user.on_hit.connect(queue_free.unbind(1))
   user.ray.add_exception(self)
   position = user.position
 
@@ -45,8 +46,11 @@ func activate(u: Actor) -> void:
 
 
 func _on_swing_finished() -> void:
-  print_debug("hmmm")
-  user._change_state(user.state_default)
+  # Only end the swing if something else (like getting hit) hasn't
+  # already moved the user to a different state
+  var player: Player = user as Player
+  if player == null or player.current_state == player.state_swing:
+    user._change_state(user.state_default)
   queue_free()
 
 

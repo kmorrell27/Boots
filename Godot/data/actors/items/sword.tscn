@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dhsyuyst7ybd6"]
+[gd_scene format=3 uid="uid://dhsyuyst7ybd6"]
 
 [ext_resource type="Script" uid="uid://djfo3mx3i4vuc" path="res://data/actors/items/sword.gd" id="1_4caul"]
 [ext_resource type="Texture2D" uid="uid://2h4pfik2ppyl" path="res://data/actors/items/sword.png" id="2_ik11y"]
@@ -390,25 +390,23 @@ _data = {
 &"SwingUp": SubResource("Animation_y2wg7")
 }
 
-[node name="Sword" type="Area2D"]
+[node name="Sword" type="Area2D" unique_id=667689241]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 script = ExtResource("1_4caul")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=295558342]
 position = Vector2(0, -16)
 texture = ExtResource("2_ik11y")
 hframes = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=436239647]
 position = Vector2(-15, 0)
 scale = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_jkhor")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_27f1i")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=419416788]
+libraries/ = SubResource("AnimationLibrary_27f1i")
 speed_scale = 4.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -12,6 +12,13 @@ static var LAND_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
 static var KB_TIME: float = 0.2
 static var KB_AMT: int = 100
 
+const DIRECTION_NAMES: Dictionary = {
+  Vector2.LEFT: "Left",
+  Vector2.RIGHT: "Right",
+  Vector2.UP: "Up",
+  Vector2.DOWN: "Down",
+}
+
 @export_enum("Enemy", "Player") var actor_type: String
 @export var speed: float = 70.0
 @export var hearts: float = 1.0
@@ -22,8 +29,13 @@ var current_action_node: Action = null
 var current_state: Callable = state_default
 var last_state: Callable = state_default
 var elapsed_state_time: float = 0.0
-var sprite_direction: String = "Down"
+# The orthogonal direction the actor is facing.
 var move_direction: Vector2 = Vector2.DOWN
+# Name of move_direction ("Left", "Right", "Up", "Down"), used to build
+# animation names.
+var sprite_direction: String:
+  get:
+    return DIRECTION_NAMES.get(move_direction, "Down")
 var charging: bool = false
 var ray: RayCast2D
 var is_defending: bool = false
@@ -47,41 +59,28 @@ func _ready() -> void:
   set_collision_layer_value(1, false)
   set_collision_layer_value(2 if actor_type == "Player" else 3, true)
   add_to_group("actor")
-  #set_physics_process(false)
 
 
 func _physics_process(delta: float) -> void:
   _state_process(delta)
 
 
-func _draw() -> void:
-  pass
-
-
 func state_default(_delta: float) -> void:
   pass
 
 
-## This should be
-func state_knockback(_delta: float) -> void:
-  move_and_slide()
-  if elapsed_state_time > KB_TIME:
-    _change_state(state_default)
-
-
 func state_hurt(_delta: float) -> void:
-  (sprite.material as ShaderMaterial).set_shader_parameter("is_hurt", true)
+  _set_hurt_flash(true)
   move_and_slide()
 
   if elapsed_state_time > KB_TIME:
     if health <= 0:
       _die()
     else:
-      (sprite.material as ShaderMaterial).set_shader_parameter("is_hurt", false)
       _change_state(state_default)
 
 
-# This should be consolidated
+# Knocked back without taking damage.
 func state_bounce(_delta: float) -> void:
   move_and_slide()
 
@@ -99,6 +98,15 @@ func drown() -> void:
   _change_state(state_drown)
 
 
+# Setup hit state and switch
+func hit(amount: float, pos: Vector2) -> void:
+  velocity = (position - pos).normalized() * KB_AMT
+  health -= amount
+  Sound.play(hit_sfx)
+  emit_signal("on_hit", health)
+  _change_state(state_hurt if amount > 0 else state_bounce)
+
+
 # -------------------
 # State machine stuff
 func _state_process(delta: float) -> void:
@@ -111,52 +119,34 @@ func _change_state(new_state: Callable) -> void:
   if current_action_node is Action:
     current_action_node.deactivate(self)
     current_action_node = null
+  # state_hurt turns the flash back on every frame, so clearing it here
+  # guarantees it never outlives the hurt state
+  _set_hurt_flash(false)
   elapsed_state_time = 0
   current_state = new_state
 
 
 # -------------------
-func _snap_position() -> void:
-  position = position.snapped(Vector2.ONE)
-
-
-# Sets sprite direction to last orthogonal direction.
+# Sets move_direction to the last orthogonal direction of vector.
 func _update_sprite_direction(vector: Vector2) -> void:
   # If the direction we're already going is still valid then don't do anything
-  match sprite_direction:
-    "Left":
-      if vector.x < 0:
-        return
-    "Right":
-      if vector.x > 0:
-        return
-    "Up":
-      if vector.y < 0:
-        return
-    "Down":
-      if vector.y > 0:
-        return
-  if vector.x < 0:
-    move_direction = Vector2.LEFT
-    sprite_direction = "Left"
-  elif vector.x > 0:
-    move_direction = Vector2.RIGHT
-    sprite_direction = "Right"
-  elif vector.y < 0:
-    move_direction = Vector2.UP
-    sprite_direction = "Up"
-  elif vector.y > 0:
-    move_direction = Vector2.DOWN
-    sprite_direction = "Down"
+  if vector.dot(move_direction) > 0:
+    return
+  if vector.x != 0:
+    move_direction = Vector2(signf(vector.x), 0)
+  elif vector.y != 0:
+    move_direction = Vector2(0, signf(vector.y))
 
 
 # Plays an animation from a directioned set.
 func _play_animation(animation: String) -> void:
-  var direction: String = (
-    "Side" if sprite_direction in ["Left", "Right"] else sprite_direction
-  )
-  sprite.play(animation + direction)
-  sprite.flip_h = sprite_direction == "Left"
+  var suffix: String = "Side" if move_direction.x != 0 else sprite_direction
+  sprite.play(animation + suffix)
+  sprite.flip_h = move_direction == Vector2.LEFT
+
+
+func _set_hurt_flash(on: bool) -> void:
+  (sprite.material as ShaderMaterial).set_shader_parameter("is_hurt", on)
 
 
 func _die() -> void:
@@ -175,78 +165,76 @@ func _use_item(item: PackedScene) -> Node:
 
 # Returns a random orthogonal direction.
 func _get_random_direction() -> Vector2:
-  var directions: Array = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]
-  return directions[randi() % directions.size()]
+  return DIRECTION_NAMES.keys().pick_random()
 
 
 func _check_collisions(push_timer: float = 0.0) -> void:
+  if velocity:
+    _aim_collision_probes(velocity.normalized())
+
+  if not ray.is_colliding():
+    return
+  var other: Object = ray.get_collider()
+  if other is Map:
+    var on_step: String = (other as Map).on_step(self)
+    if has_method(on_step):
+      call(on_step)
+  elif other is Actor:
+    _touch_actor(other as Actor)
+  elif other is Action:
+    _touch_action(other as Action)
+  elif other is LockedDoor:
+    (other as LockedDoor).maybe_unlock(self)
+  elif other is Block:
+    if push_timer >= 1:
+      (other as Block).maybe_push(self)
+
+
+# Points the ray ahead of us and nudges the collider toward direction.
+func _aim_collision_probes(direction: Vector2) -> void:
   var ray_offset: int = 2
   var ray_length: int = 12
   var collision_offset: int = 1
 
-  # Update raycast direction when moving
-  if velocity:
-    var direction: Vector2 = velocity.normalized()
-    ray.position = direction * -ray_offset
-    ray.target_position = direction * ray_length
+  ray.position = direction * -ray_offset
+  ray.target_position = direction * ray_length
 
-    if direction.x != 0 and collision.position.x != direction.x and not \
-    test_move(transform, Vector2(direction.x, 0)):
-      collision.position.x = direction.x * collision_offset
-    if direction.y != 0 and collision.position.y != direction.y and not \
-    test_move(transform, Vector2(0, direction.y)):
-      collision.position.y = direction.y * collision_offset
-  # Handle collisions
-  if ray.is_colliding():
-    var other: Object = ray.get_collider()
+  if direction.x != 0 and collision.position.x != direction.x and not \
+  test_move(transform, Vector2(direction.x, 0)):
+    collision.position.x = direction.x * collision_offset
+  if direction.y != 0 and collision.position.y != direction.y and not \
+  test_move(transform, Vector2(0, direction.y)):
+    collision.position.y = direction.y * collision_offset
 
-    if other is Map:
-      var on_step: String = (other as Map).on_step(self)
-      if has_method(on_step):
-        call(on_step)
-    elif other is Actor or other is Action:
-      var actor: Actor = other as Actor
-      if actor:
-        print(actor)
-        if actor.actor_type != actor_type and actor.damage > 0:
-          if (is_defending):
-            actor.hit(0, position)
-            return
-          hit(actor.damage, actor.position)
-          return
-      var action: Action = other as Action
-      if action:
-        if (action.actor_type != actor_type and action.damage > 0):
-          if (is_defending):
-            var collision_angle: Vector2 = action.global_position - global_position
-            match sprite_direction:
-              "Left":
-                if (collision_angle.x < 0):
-                  _bounce_or_cleanup(action)
-                  return
-              "Right":
-                if (collision_angle.x > 0):
-                  _bounce_or_cleanup(action)
-                  return
-              "Up":
-                if (collision_angle.y < 0):
-                  _bounce_or_cleanup(action)
-                  return
-              "Down":
-                if (collision_angle.y > 0):
-                  _bounce_or_cleanup(action)
-                  return
-          print("action_damage ", action.damage)
-          hit(action.damage, action.position)
-          # TODO - Make this a subclass I can check against
-          if (action.has_method("cleanup")):
-            action.call("cleanup")
-          return
-    elif (other is LockedDoor):
-      (other as LockedDoor).maybe_unlock(self)
-    elif (other is Block):
-      if (push_timer >= 1):
-        (other as Block).maybe_push(self)
+
+func _touch_actor(actor: Actor) -> void:
+  if actor.actor_type == actor_type or actor.damage <= 0:
+    return
+  if _blocks(actor):
+    actor.hit(0, position)
+  else:
+    hit(actor.damage, actor.position)
+
+
+func _touch_action(action: Action) -> void:
+  if action.actor_type == actor_type or action.damage <= 0:
+    return
+  if _blocks(action):
+    _bounce_or_cleanup(action)
+    return
+  hit(action.damage, action.position)
+  # TODO - Make this a subclass I can check against
+  if action.has_method("cleanup"):
+    action.call("cleanup")
+
+
+# Whether our shield stops other: we're defending and it's on the side
+# we're facing.
+func _blocks(other: Node2D) -> bool:
+  return (
+    is_defending
+    and (other.global_position - global_position).dot(move_direction) > 0
+  )
 
 
 func _oneshot_vfx(frames: SpriteFrames) -> void:
@@ -258,31 +246,8 @@ func _oneshot_vfx(frames: SpriteFrames) -> void:
   get_parent().add_child(new_fx)
 
 
-# Setup hit state and switch
-func hit(amount: float, pos: Vector2) -> void:
-  velocity = (position - pos).normalized() * KB_AMT
-  health -= amount
-  Sound.play(hit_sfx)
-  emit_signal("on_hit", health)
-  _change_state(state_hurt if amount > 0 else state_bounce)
-
-
-func _snap_to_cardinal_direction(vec: Vector2) -> String:
-  print(vec)
-  if (absf(vec.x) > absf(vec.y)):
-    if vec.x > 0:
-      return "Right"
-    return "Left"
-  if vec.y > 0:
-    return "Down"
-  return "Up"
-
-
 func _bounce_or_cleanup(action: Action) -> void:
-  print("Here")
-  if (action.has_method("bounce")):
+  if action.has_method("bounce"):
     action.call("bounce")
-    return
-  if (action.has_method("cleanup")):
+  elif action.has_method("cleanup"):
     action.call("cleanup")
-    return
