@@ -4,6 +4,30 @@ extends Actor
 const DOUBLE_TAP_WINDOW_MS: int = 200
 const ROLL_TIME: float = 0.3
 const JUMP_HEIGHT: float = 16.0
+# Running into a wall with the Pegasus Boots (see docs/ladx_reference.md):
+# a small hop backward plus a screen shake.
+# Pegasus Boots run speed: 2 px/frame, as in Link's Awakening.
+const RUN_SPEED: float = 120.0
+const BONK_SPEED: float = RUN_SPEED / 4 # px/s backward
+const BONK_HOP_SPEED: float = 90.0 # px/s upward
+const BONK_GRAVITY: float = 450.0 # px/s²
+const BONK_SHAKE_FRAMES: int = 32
+const BONK_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Bounce.wav")
+# Bottomless pits (see docs/ladx_reference.md). All timings are in frames.
+# Standing over a pit tile drags you 1 px toward its center every 4 frames.
+const PIT_PULL_INTERVAL: int = 4
+# Your own movement only applies every other frame for the first 24 frames
+# over a pit, then every 8th frame, so you can only escape if you're quick.
+const PIT_MAX_SLIPPING: int = 24
+# You fall once you're within this many px of the pit's center on both axes.
+const PIT_FALL_RADIUS: float = 2.0
+# Where under the player the pit is checked, relative to position.
+const PIT_PROBE_OFFSET: Vector2 = Vector2.ZERO
+# The fall: 3 shrinking steps of 16 frames (the last held twice), then
+# hidden for 32 frames before respawning.
+const FALL_STEP_FRAMES: int = 16
+const FALL_SCALES: Array[float] = [1.0, 0.75, 0.5, 0.5, 0.0, 0.0]
+const FALL_DAMAGE: float = 0.5
 const TAP_DIRECTIONS: Dictionary = {
   "left": Vector2.LEFT,
   "right": Vector2.RIGHT,
@@ -37,7 +61,12 @@ var carrying: Liftable = null
 var push_timer: float = 0.0
 var show_shield: bool = false
 var roll_dir: Vector2 = Vector2.ZERO
+# The sword held out in front during a Pegasus Boots charge.
+var run_sword: Action = null
+var bonk_z_speed: float = 0.0
 var _last_tap_ms: int = -DOUBLE_TAP_WINDOW_MS
+var _pit_slip_frames: int = 0
+var _fall_frames: int = 0
 
 @onready var shadow: Sprite2D = $Shadow
 @onready var shield_collider: CollisionShape2D = $ShieldCollider
@@ -46,6 +75,13 @@ var _last_tap_ms: int = -DOUBLE_TAP_WINDOW_MS
 func _ready() -> void:
   super._ready()
   ray.set_collision_mask_value(4, true) # Liftables
+
+
+func _physics_process(delta: float) -> void:
+  var start: Vector2 = position
+  super._physics_process(delta)
+  _apply_pit(start)
+  _sync_run_sword()
 
 
 # Double-tapping the direction you're facing starts a roll.
@@ -76,6 +112,9 @@ func hit(amount: float, pos: Vector2) -> void:
 func _change_state(new_state: Callable) -> void:
   # Rolling speeds up the sprite; make sure it's restored however we leave.
   sprite.speed_scale = 1
+  # A charge only carries over between running and jumping.
+  if new_state != state_run and new_state != state_jump:
+    charging = false
   super._change_state(new_state)
 
 
@@ -176,9 +215,9 @@ func state_run(_delta: float) -> void:
     _update_sprite_direction(input_direction)
   var collided: bool = move_and_slide()
   _check_collisions(push_timer)
-  if collided and elapsed_state_time > 1 and _hit_wall_head_on():
-    charging = false
-    _change_state(state_default)
+  if collided and charging and _hit_wall_head_on():
+    _bonk()
+    return
   # Jumping is handled here so we don't have to leave the running state
   if Input.is_action_just_pressed("b"):
     _use_item(feather)
@@ -207,8 +246,22 @@ func state_jump(_delta: float) -> void:
   else:
     velocity = input_direction * speed
   if move_and_slide() and charging and _hit_wall_head_on():
-    charging = false
+    _bonk()
+    return
   _update_sprite_direction(input_direction)
+
+
+# Knocked back off a wall after a charge: a short hop away from it.
+func state_bonk(delta: float) -> void:
+  _play_animation("Stand")
+  bonk_z_speed -= BONK_GRAVITY * delta
+  elevation = maxf(elevation + bonk_z_speed * delta, 0)
+  sprite.position.y = -elevation
+  velocity = -move_direction * BONK_SPEED
+  move_and_slide()
+  if elevation == 0:
+    shadow.visible = false
+    _change_state(state_default)
 
 
 func state_swing(_delta: float) -> void:
@@ -224,7 +277,13 @@ func state_arrow(_delta: float) -> void:
       can_shoot_again = false
     _change_state(state_default)
     return
+  # Facing is locked while drawing the bow: move_direction isn't updated
+  # here, so the walk cycle plays in the original direction (strafing).
   _walk()
+  _check_collisions()
+  _play_animation("Walk" if velocity else "Stand")
+  if not velocity:
+    sprite.stop()
 
 
 func state_drown(_delta: float) -> void:
@@ -239,6 +298,22 @@ func state_drown(_delta: float) -> void:
     sprite.hide()
 
 
+func state_fall(_delta: float) -> void:
+  var step: int = floori(float(_fall_frames) / FALL_STEP_FRAMES)
+  _fall_frames += 1
+  if step >= FALL_SCALES.size():
+    sprite.scale = Vector2.ONE
+    health -= FALL_DAMAGE
+    emit_signal("on_hit", health)
+    if health <= 0:
+      _die()
+    else:
+      _respawn()
+    return
+  sprite.visible = FALL_SCALES[step] > 0
+  sprite.scale = Vector2.ONE * FALL_SCALES[step]
+
+
 func state_respawning(_delta: float) -> void:
   if elapsed_state_time >= 1:
     _respawn()
@@ -247,6 +322,7 @@ func state_respawning(_delta: float) -> void:
 func _respawn() -> void:
   position = last_safe_position
   sprite.show()
+  sprite.scale = Vector2.ONE
   Sound.play(hit_sfx)
   _change_state(state_default)
 
@@ -299,6 +375,88 @@ func _walk() -> void:
   move_and_slide()
 
 
+func _bonk() -> void:
+  charging = false
+  jump_peaked = false
+  bonk_z_speed = BONK_HOP_SPEED
+  shadow.visible = true
+  _change_state(state_bonk)
+  Sound.play(BONK_SFX)
+  var camera: GridCamera = get_viewport().get_camera_2d() as GridCamera
+  if camera:
+    camera.shake(move_direction, BONK_SHAKE_FRAMES)
+
+
+# Holds the sword out while charging, and puts it away otherwise.
+func _sync_run_sword() -> void:
+  var wanted: bool = (
+    charging and (current_state == state_run or current_state == state_jump)
+  )
+  if wanted and not is_instance_valid(run_sword):
+    run_sword = sword.instantiate()
+    get_parent().add_child(run_sword)
+    run_sword.call("hold", self)
+  elif not wanted and is_instance_valid(run_sword):
+    run_sword.queue_free()
+    run_sword = null
+
+
+# Enemies ahead meet the held-out sword before they can touch us.
+func _touch_actor(actor: Actor) -> void:
+  if (
+    is_instance_valid(run_sword)
+    and (actor.global_position - global_position).dot(move_direction) > 0
+  ):
+    run_sword.call("strike", actor)
+    return
+  super._touch_actor(actor)
+
+
+# Pit slipping, as in Link's Awakening: only while on the ground, so jumping
+# clears pits. start is where we were before this frame's movement.
+func _apply_pit(start: Vector2) -> void:
+  var map: Map = get_parent() as Map
+  var probe: Vector2 = global_position + PIT_PROBE_OFFSET
+  var grounded: bool = (
+    elevation == 0
+    and current_state != state_jump
+    and current_state != state_bonk
+    and current_state != state_fall
+    and current_state != state_respawning
+  )
+  if not grounded or map == null or not map.is_pit(probe):
+    _pit_slip_frames = 0
+    return
+
+  _pit_slip_frames += 1
+  var frame: int = Engine.get_physics_frames()
+  # Our own movement only goes through on some frames.
+  var move_mask: int = 1 if _pit_slip_frames < PIT_MAX_SLIPPING else 7
+  if frame & move_mask != 0:
+    position = start
+
+  if frame % PIT_PULL_INTERVAL != 0:
+    return
+  var to_center: Vector2 = map.cell_center(probe) - probe
+  global_position += to_center.sign()
+  to_center -= to_center.sign()
+  if absf(to_center.x) <= PIT_FALL_RADIUS and absf(to_center.y) <= PIT_FALL_RADIUS:
+    _fall_into_pit()
+
+
+func _fall_into_pit() -> void:
+  if carrying:
+    if is_instance_valid(carrying):
+      carrying.drop()
+    carrying = null
+  _pit_slip_frames = 0
+  _fall_frames = 0
+  velocity = Vector2.ZERO
+  _play_animation("Stand")
+  sprite.stop()
+  _change_state(state_fall)
+
+
 func _hit_wall_head_on() -> bool:
   return get_last_slide_collision().get_normal() == -move_direction
 
@@ -312,7 +470,7 @@ func _play_animation(animation: String) -> void:
 
 
 func _handle_charging_movement() -> void:
-  velocity = move_direction * speed * 3
+  velocity = move_direction * RUN_SPEED
   if move_direction.x != 0:
     velocity += Vector2(0, input_direction.y * speed)
   elif move_direction.y != 0:

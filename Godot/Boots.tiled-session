@@ -66,7 +66,7 @@
             "scale": 1.9653,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 895.7919910446242,
+                "x": 896.046405128988,
                 "y": 359.9959293746502
             }
         },
@@ -83,11 +83,14 @@
             "scaleInEditor": 3
         },
         "Boots/overworld.tmx": {
-            "scale": 2.9929,
+            "expandedObjectLayers": [
+                2
+            ],
+            "scale": 0.368,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 2047.846570216178,
-                "y": 1151.5586888970563
+                "x": 584.2391304347826,
+                "y": 963.3152173913043
             }
         }
     },
@@ -120,7 +123,7 @@
         "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/2.Indoors/Tiled/indoor_tile.tsj"
     ],
     "project": "Boots.tiled-project",
-    "property.type": "string",
+    "property.type": "bool",
     "recentFiles": [
         "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/2.Indoors/Tiled/indoor_tile.tsj",
         "/home/kmorrell/Downloads/shoe's_A_A_pack_1_0/4.dungeons/Tiled/Dungeon_7_tiles.tsj",

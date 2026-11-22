@@ -94,7 +94,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Vector2(-16, 0), Vector2(-16, 16), Vector2(4, 16)]
+"values": [Vector2(-14, 0), Vector2(-11, 11), Vector2(4, 15)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -132,7 +132,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-15, 0), Vector2(-15, 15), Vector2(4, 15)]
+"values": [Vector2(-13, 0), Vector2(-10, 10), Vector2(4, 14)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -172,7 +172,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Vector2(0, -16), Vector2(-16, -16), Vector2(-17, 4)]
+"values": [Vector2(0, -14), Vector2(-13, -13), Vector2(-14, 4)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -210,7 +210,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -15), Vector2(-15, -15), Vector2(-16, 4)]
+"values": [Vector2(0, -13), Vector2(-12, -12), Vector2(-13, 4)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -250,7 +250,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Vector2(0, -16), Vector2(16, -16), Vector2(17, 4)]
+"values": [Vector2(0, -14), Vector2(13, -13), Vector2(14, 4)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -288,7 +288,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -15), Vector2(15, -15), Vector2(16, 4)]
+"values": [Vector2(0, -13), Vector2(12, -12), Vector2(13, 4)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -328,7 +328,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Vector2(16, 0), Vector2(16, -16), Vector2(-4, -16)]
+"values": [Vector2(14, 0), Vector2(13, -13), Vector2(-4, -15)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -366,7 +366,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.33, 0.66),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(15, 0), Vector2(15, -15), Vector2(-4, -15)]
+"values": [Vector2(13, 0), Vector2(12, -12), Vector2(-4, -14)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false

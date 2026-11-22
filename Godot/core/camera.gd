@@ -8,6 +8,8 @@ const DEFAULT_LIMIT_RECT: Rect2 = Rect2(-10000000, -10000000, 10000000, 10000000
 const CELL_SIZE: Vector2 = Vector2(256, 144)
 const VIEWPORT_SIZE: Vector2 = Vector2(256, 144)
 const SCROLL_DURATION: float = 0.5
+# Link's Awakening's shake: one step per frame, 2 px each way along one axis.
+const SHAKE_PATTERN: Array[float] = [0, 2, 0, -2]
 
 @export var target: Node2D
 
@@ -16,6 +18,8 @@ var grid_position: Vector2:
     return world_to_grid(position)
 var limit_rect: Rect2 = DEFAULT_LIMIT_RECT:
   set = _set_limit_rectangle
+var _shake_frames: int = 0
+var _shake_axis: Vector2 = Vector2.ZERO
 
 @onready var last_grid_position: Vector2 = world_to_grid(target.position)
 
@@ -44,9 +48,20 @@ func _physics_process(_delta: float) -> void:
   var target_grid_position: Vector2 = world_to_grid(target.position)
   position = target.position
 
+  # offset isn't clamped by the camera limits, so the shake shows at room edges
+  if _shake_frames > 0:
+    _shake_frames -= 1
+    offset = _shake_axis * SHAKE_PATTERN[_shake_frames % SHAKE_PATTERN.size()]
+
   if target_grid_position != last_grid_position:
     scroll_screen()
     last_grid_position = target_grid_position
+
+
+# Shakes the screen back and forth along direction's axis.
+func shake(direction: Vector2, frames: int) -> void:
+  _shake_axis = direction.abs()
+  _shake_frames = frames
 
 
 # Scroll the camera smoothly to the new position

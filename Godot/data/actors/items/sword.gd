@@ -6,6 +6,18 @@ const SOUNDS: Array[AudioStreamWAV] = [
   preload("res://data/sfx/LA_Sword_Slash3.wav"),
   preload("res://data/sfx/LA_Sword_Slash4.wav"),
 ]
+# Pegasus Boots: the sword held straight out in front, like the last frame of
+# each swing but pulled in so the hilt meets the narrower walk sprite.
+# [sprite position, sprite rotation, hitbox position, hitbox scale]
+const HOLD_POSES: Dictionary = {
+  "Right": [Vector2(11, 4), PI / 2, Vector2(10, 4), Vector2(1, 0.5)],
+  "Left": [Vector2(-11, 4), PI * 1.5, Vector2(-10, 4), Vector2(1, 0.5)],
+  "Up": [Vector2(-4, -14), 0.0, Vector2(-4, -13), Vector2(0.5, 1)],
+  "Down": [Vector2(4, 15), PI, Vector2(4, 14), Vector2(0.5, 1)],
+}
+
+# True while held out during a Pegasus Boots charge rather than swung.
+var holding: bool = false
 
 var target_cell_position: Vector2i:
   get:
@@ -24,10 +36,41 @@ var target_cell_position: Vector2i:
     return user_cell
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var sword_sprite: Sprite2D = $Sprite2D
+@onready var hitbox: CollisionShape2D = $CollisionShape2D
 
 
-func _process(_delta: float) -> void:
-  pass
+func _physics_process(_delta: float) -> void:
+  if not holding:
+    return
+  if not is_instance_valid(user):
+    queue_free()
+    return
+  # Follow the user, and their sprite's height when jumping.
+  position = user.position
+  var pose: Array = HOLD_POSES[user.sprite_direction]
+  sword_sprite.frame = 0
+  sword_sprite.position = pose[0] + Vector2(0, user.sprite.position.y)
+  sword_sprite.rotation = pose[1]
+  hitbox.position = pose[2]
+  hitbox.scale = pose[3]
+
+
+# Holds the sword out in front of u until freed, hitting enemies it touches.
+func hold(u: Actor) -> void:
+  user = u
+  actor_type = user.actor_type
+  holding = true
+  user.ray.add_exception(self)
+  set_collision_mask_value(3 if actor_type == "Player" else 2, true)
+  _physics_process(0)
+
+
+# Hits actor unless it's on our side or still reeling from the last hit.
+func strike(actor: Actor) -> void:
+  if actor.actor_type == actor_type or actor.current_state == actor.state_hurt:
+    return
+  actor.hit(damage, user.position)
 
 
 func activate(u: Actor) -> void:
@@ -55,7 +98,10 @@ func _on_swing_finished() -> void:
 
 
 func _on_body_entered(body: Object) -> void:
-  var map: Map = body as Map
+  if holding and body is Actor:
+    strike(body as Actor)
+    return
+  var map: Map = Map.of(body)
   if map != null:
     var cell: Vector2 = map.local_to_map(target_cell_position)
     map.slash(cell)

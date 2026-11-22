@@ -7,6 +7,8 @@ extends Area2D
 ## "EntityBounceOffWallX/Y"). The game measures speed in 1/16 px per frame
 ## at 60fps; the constants below convert that to px/s.
 
+## Emitted when picked up (a bomb pauses its fuse).
+signal lifted
 ## Emitted when thrown or dropped, so the owner can react (a bomb resets
 ## its fuse).
 signal thrown
@@ -157,6 +159,7 @@ func lift(new_carrier: Actor) -> void:
   # A solid object (like a pot) would trap its carrier
   _set_body_solid(false)
   _change_state(state_pick_up)
+  lifted.emit()
 
 
 ## Throw in the carrier's facing direction.

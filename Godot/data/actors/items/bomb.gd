@@ -2,13 +2,25 @@ extends Action
 
 ## Time in the "Bomb" animation when the explosion starts.
 const EXPLODE_AT: float = 4.0
-## LADX resets the fuse to $A0 frames on a throw and explodes at $18, so a
-## thrown bomb gets at least 136 frames (~2.27s) before it goes off.
-const THROWN_FUSE: float = (0xA0 - 0x18) / 60.0
+## LADX sets the fuse countdown to $A0 frames when a bomb is placed or thrown
+## and explodes at $18, so the fuse lasts 136 frames (~2.27s).
+const FUSE: float = (0xA0 - 0x18) / 60.0
+## Where the animation starts so the explosion lands FUSE seconds later.
+const FUSE_START: float = EXPLODE_AT - FUSE
+
+## Where a placed bomb goes relative to the player, by facing. LADX
+## (bank20 "ConvertToBombArrowIfNeeded", Data_020_4B79/4B7D) puts it 8 px to
+## the side, 3 px up or 4 px down, so it overlaps Link when placed up or down.
+const PLACE_OFFSETS: Dictionary = {
+  Vector2.RIGHT: Vector2(8, 0),
+  Vector2.LEFT: Vector2(-8, 0),
+  Vector2.UP: Vector2(0, -3),
+  Vector2.DOWN: Vector2(0, 4),
+}
 
 var target_cell_position: Vector2i:
   get:
-    return user.position + user.move_direction * 12
+    return user.position + PLACE_OFFSETS.get(user.move_direction, Vector2.ZERO)
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var liftable: Liftable = $Liftable
@@ -17,18 +29,32 @@ var target_cell_position: Vector2i:
 func activate(u: Actor) -> void:
   user = u
   actor_type = user.actor_type
+  liftable.lifted.connect(_on_lifted)
   liftable.thrown.connect(_on_thrown)
   position = target_cell_position
 
-  anim.play("Bomb")
+  _reset_fuse()
 
 
+# LADX doesn't run the bomb's own handler while it's carried, so the fuse
+# stops and the flashing is cleared until it's thrown.
+func _on_lifted() -> void:
+  _reset_fuse()
+  anim.pause()
+
+
+# A throw (or a drop) restarts the full fuse.
 func _on_thrown() -> void:
-  # Top the fuse up to THROWN_FUSE, but never shorten it. Your placed fuse
-  # is longer than LADX's, so a quick throw shouldn't make it explode sooner.
-  var reset_to: float = EXPLODE_AT - THROWN_FUSE
-  if anim.current_animation_position > reset_to:
-    anim.seek(reset_to, true)
+  _reset_fuse()
+
+
+# Restarts the animation and seeks forward to the fuse start. Seeking
+# backward over the discrete keys applies the explosion keys instead
+# (Godot 4.7), so never rewind with a plain seek().
+func _reset_fuse() -> void:
+  anim.stop()
+  anim.play("Bomb")
+  anim.seek(FUSE_START, true)
 
 
 func _on_explosion_started() -> void:
@@ -46,7 +72,7 @@ func _on_explosion_finished() -> void:
 
 
 func _on_body_entered(body: Object) -> void:
-  var map: Map = body as Map
+  var map: Map = Map.of(body)
   if map != null:
     map.slash(map.local_to_map(map.to_local(global_position)))
 

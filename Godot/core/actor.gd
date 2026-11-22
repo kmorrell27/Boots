@@ -175,9 +175,10 @@ func _check_collisions(push_timer: float = 0.0) -> void:
   if not ray.is_colliding():
     return
   var other: Object = ray.get_collider()
-  if other is Map:
-    var on_step: String = (other as Map).on_step(self)
-    if has_method(on_step):
+  var map: Map = Map.of(other)
+  if map:
+    var on_step: String = map.on_step(self)
+    if on_step and has_method(on_step):
       call(on_step)
   elif other is Actor:
     _touch_actor(other as Actor)

@@ -7,7 +7,7 @@ var camera: GridCamera
 
 
 func _init(map_path: String, p_player: Actor) -> void:
-  map = (load(map_path) as PackedScene).instantiate()
+  map = Map.from_scene((load(map_path) as PackedScene).instantiate())
   var spawn: Node2D = map.get_node("Spawn")
   camera = GridCamera.new()
   camera.scroll_started.connect(_on_camera_scroll_started)
