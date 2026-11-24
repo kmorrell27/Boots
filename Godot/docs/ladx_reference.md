@@ -166,6 +166,47 @@ held twice) then hidden, 96 frames (1.6 s) in all.
 a heart (`wSubtractHealthBuffer` += 4; health is in 1/8 hearts). Some pits
 (`OBJ_PHYSICS_PIT_WARP`) instead drop Link to the room below.
 
+## Ledges (jumping off cliffs)
+
+Ledges are solid tiles with a direction: `OBJ_PHYSICS_LEDGE` (`$D0`) plus
+0–3 for right, left, up, down (`constants/physics.asm`). You can't walk off
+a cliff edge; you hop off a ledge tile in its one direction.
+
+**Starting the jump** (`bank2.asm`, around `02:7053`, inside
+`ApplyCollisionWithObject`): when one of Link's front collision points is in
+a ledge tile:
+- Link must be facing the ledge's direction. Otherwise it's a wall.
+- No jump during `wIgnoreLinkCollisionsCountdown` or a spin attack.
+- **Walking:** the D-pad must be held in that direction. Each frame adds 1 to
+  `wC191`, and the tile stays solid until it reaches `$0C` (12 frames, 0.2 s).
+  Any frame without that push resets it (`label_002_7461`, `label_002_70D8`).
+- **Running with the Pegasus Boots:** jumps straight away and ends the run
+  (`ResetPegasusBoots`).
+- Outdoors, left and right ledges only count on their own half of the tile
+  (low nibble of the collision X ≥ 8 for right, < 8 for left). Indoors the
+  whole tile counts.
+- In the patched revisions (`__PATCH_0__`), a ledge is just a wall while Link
+  is already in the air.
+
+**The jump:**
+- X/Y speed from `Data_002_6E3D` / `Data_002_6E41`: `$10` (1 px/frame,
+  60 px/s) in the ledge's direction, 0 on the other axis.
+- Z speed `$1C` (28/16 px/frame, 105 px/s) upward. Gravity is Link's usual
+  2 per frame (`ApplyLinkGroundMotion`), so the jump lasts about 28 frames,
+  travels about 28 px, and peaks at about 12 px.
+- Sets `wIsLinkInTheAir` and `wC10A`, and plays `JINGLE_FALL_DOWN`.
+- While `wC10A` is set, `BackgroundCollisionHandler` returns at once (no tile
+  collision at all) and `ApplyLinkGroundMotion` ignores the D-pad, so Link
+  can't steer.
+
+**Landing** (`ApplyLinkGroundMotion`, `02:456C`): once Z drops to 0, the
+in-air flags and `wC10A` are cleared and ground physics runs. Landing on a
+pit or water behaves as if Link had walked onto it.
+
+`OBJ_PHYSICS_LEDGE_OVERWORLD` (`$10`, "only downwards") is a different,
+rarer object handled by `ApplyCollisionWithLedge`. It snaps Link through via
+`LINK_MOTION_UNSTUCKING`. It isn't implemented here.
+
 ## Enemy respawning
 
 **`LoadRoomEntities`** (`bank0.asm`) runs on every room load and first calls
@@ -183,6 +224,36 @@ When a room is pushed off the recent list, its `wEntitiesClearedRooms` entry
 is cleared. So killed enemies come back once you've entered 6 other rooms
 that weren't already in the list.
 
+## Crystal switches and switch blocks
+
+**State.** `wSwitchBlocksState` (`wram.asm`) holds one shared state: `0` =
+kind A lowered and kind B raised, `2` = the reverse. Hitting a crystal switch
+(`CrystalSwitchEntityHandler`, `entities/15_crystal_switch.asm`) flips it, and
+the tiles swap over a short animation (`wSwitchableObjectAnimationStage`,
+stages 1-9). The tiles are `OBJECT_LOWERED_BLOCK` (`$DB`) and
+`OBJECT_RAISED_BLOCK` (`$DC`), physics `OBJ_PHYSICS_OCEAN_SWITCH_BLOCK`.
+
+**Standing on top.** `ApplyLinkGroundPhysics_Default` (`bank2.asm`, around
+`02:77B2`): if the tile under Link is a switch block that is currently raised,
+it sets **`wLinkStandingOnSwitchBlock`** and lifts Link's sprite (`wC13B`) by
+`Data_002_786F[animation stage]`: `-1, -1, -2, -2, -2, -3, -3, -3, -4...`, so
+he rides up 4 px as the blocks rise (`-4` once settled). The only way to get
+the flag is to be on a block when it rises, since raised blocks are otherwise
+solid.
+
+**Walking on top.** `ApplyCollisionWithOceanOrSwitchBlock` (`bank2.asm`,
+`02:723D`) skips switch-block collision entirely while the flag is set, so
+Link can walk across every raised block. Other walls still collide.
+
+**Stepping off.** The same ground routine clears the flag as soon as the tile
+under Link isn't a raised switch block, playing `NOISE_SFX_FOOTSTEP`. There's
+no drop or hop. Lowering the blocks under Link clears it the same way. Ground
+physics only runs on the ground, so jumping off keeps Link up until he lands.
+
+**Other entities** (`entities/bank3.asm`, around `03:7C43`): bombs and the
+wrecking ball ignore switch blocks. The hookshot chain ignores them while Link
+is standing on one. Everything else treats raised blocks as walls.
+
 ## Where this lives in the Godot project
 
 | Behaviour | Code |
@@ -196,7 +267,10 @@ that weren't already in the list.
 | Boots run speed | `RUN_SPEED` in `data/actors/player/player.gd` |
 | Boots bonk | `BONK_*` constants and `state_bonk` in `data/actors/player/player.gd`; `shake()` in `core/camera.gd` |
 | Enemy respawning | `RECENT_ROOMS_SIZE`, `respawn_enemies` and `_visit_room` in `core/map.gd`; called from `_on_camera_scroll_started` in `core/instance.gd` |
+| Crystal switch, switch blocks | `data/objects/crystal_switch.gd`, `data/objects/switch_block.gd`; shared state `Global.switch_blocks_toggled` |
+| Standing on switch blocks | `SWITCH_BLOCK_*` constants, `stand_on_switch_blocks` and `_update_switch_blocks` in `player.gd` |
 | Pits | `is_pit` tile property (set in Tiled); `is_pit()` in `core/map.gd`; `PIT_*`/`FALL_*` constants, `_apply_pit` and `state_fall` in `player.gd` |
+| Ledges | `ledge` tile property (`up`/`down`/`left`/`right`, set in Tiled); `ledge_direction()` in `core/map.gd`; `LEDGE_*` constants, `_try_ledge_jump` and `state_ledge_jump` in `player.gd` |
 
 ## Where the Godot version differs on purpose
 
@@ -213,5 +287,26 @@ that weren't already in the list.
   - pot-smash and bump sounds (no sound files for them yet)
   - the pit fall sound (no sound file yet), pit invincibility frames, warp
     pits, and enemies or thrown objects falling into pits
+- **Switch blocks:**
+  - Stepping off is checked against the player's whole body, not one point,
+    so the player is never left partly inside a block. They stay up while
+    any part of them overlaps a raised block.
+  - Blocks pop up instantly. Only the player's 4 px ride is animated.
+  - Only the player is lifted. A block won't rise into an enemy or a pot; it
+    waits until they move.
+  - The step-off sound is `LA_Link_Land.wav` (no footstep sound file yet).
+  - The crystal is hit by the sword, arrows and bomb blasts, with a 0.5 s
+    cooldown. LADX's exact hit rules and timing weren't checked.
 - **Pit fall** shrinks the normal standing sprite instead of using dedicated
   falling frames.
+- **Ledges:**
+  - The ledge is found from the tile the player's body hits, not from LADX's
+    two collision points. The outdoor half-tile rule for left and right
+    ledges isn't copied.
+  - Landing is pushed back while the player would land overlapping anything
+    solid. They keep moving forward in the air until clear, so cliffs drawn
+    more than one tile deep still work. LADX ledges are always one tile, so
+    it never needs this.
+  - The jump sound is `LA_Link_Jump.wav`; LADX plays `JINGLE_FALL_DOWN`.
+  - The feather's `Jump` animation is used (`Carry` while carrying).
+  - Only the player jumps ledges.

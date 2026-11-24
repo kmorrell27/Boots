@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="Spawn">
+  <properties>
+   <property name="resPath" value="res://core/spawn.tscn"/>
+  </properties>
+  <point/>
+ </object>
+</template>

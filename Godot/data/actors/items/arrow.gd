@@ -42,7 +42,7 @@ func _on_body_entered(body: Object) -> void:
   set_deferred("monitoring", false)
   (user as Player)._on_can_shoot_again.call()
   emit_signal("on_hit")
-  if body is TileMapLayer:
+  if Map.of(body) != null or body is SwitchBlock:
     _hit_wall()
 
 

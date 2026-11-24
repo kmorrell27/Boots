@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="Octorok">
+  <properties>
+   <property name="resPath" value="res://data/actors/enemies/octorok.tscn"/>
+  </properties>
+  <point/>
+ </object>
+</template>

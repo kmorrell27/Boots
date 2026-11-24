@@ -8,6 +8,13 @@ enum Layer { STATIC, DYNAMIC }
 # Killed enemies stay dead until this many other rooms have been entered
 # (LADX's wRecentRooms; see docs/ladx_reference.md).
 const RECENT_ROOMS_SIZE: int = 6
+# Values of the `ledge` tile property: the way you jump off.
+const LEDGE_DIRECTIONS: Dictionary = {
+  "right": Vector2.RIGHT,
+  "left": Vector2.LEFT,
+  "up": Vector2.UP,
+  "down": Vector2.DOWN,
+}
 
 # One entry per enemy placed in the map: an untouched copy to respawn from
 # ("template"), the enemy currently standing in for it ("live"), and whether
@@ -153,6 +160,19 @@ func is_pit(global_pos: Vector2) -> bool:
     if data.get_custom_data("is_pit"):
       return true
   return false
+
+
+# The direction you can jump off the ledge tile at global_pos ("up", "down",
+# "left" or "right" in its `ledge` property in Tiled), or Vector2.ZERO if
+# no tile there is a ledge.
+func ledge_direction(global_pos: Vector2) -> Vector2:
+  if not _has_custom_data("ledge"):
+    return Vector2.ZERO
+  for data: TileData in _tile_data_at(global_pos):
+    var dir: Vector2 = LEDGE_DIRECTIONS.get(data.get_custom_data("ledge"), Vector2.ZERO)
+    if dir != Vector2.ZERO:
+      return dir
+  return Vector2.ZERO
 
 
 # Center of the tile containing global_pos, in global coordinates.

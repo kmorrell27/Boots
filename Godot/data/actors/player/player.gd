@@ -28,6 +28,20 @@ const PIT_PROBE_OFFSET: Vector2 = Vector2.ZERO
 const FALL_STEP_FRAMES: int = 16
 const FALL_SCALES: Array[float] = [1.0, 0.75, 0.5, 0.5, 0.0, 0.0]
 const FALL_DAMAGE: float = 0.5
+# Jumping off ledges (see docs/ladx_reference.md). Push against a ledge tile
+# in its direction for this many frames (instantly with the boots)...
+const LEDGE_PUSH_FRAMES: int = 12
+# ...to hop off at 1 px/frame with Z speed $1C and the usual gravity: about
+# 28 frames in the air, 28 px forward, peaking around 12 px up.
+const LEDGE_JUMP_SPEED: float = 60.0
+const LEDGE_JUMP_Z_SPEED: float = 105.0
+const LEDGE_JUMP_GRAVITY: float = 450.0
+const LEDGE_JUMP_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Jump.wav")
+# Standing on raised switch blocks (see docs/ladx_reference.md): the sprite
+# rides up 4 px over about 9 frames as the blocks rise.
+const SWITCH_BLOCK_HEIGHT: float = 4.0
+const SWITCH_BLOCK_RISE_SPEED: float = SWITCH_BLOCK_HEIGHT / (9.0 / 60.0)
+const STEP_DOWN_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
 const TAP_DIRECTIONS: Dictionary = {
   "left": Vector2.LEFT,
   "right": Vector2.RIGHT,
@@ -67,6 +81,12 @@ var bonk_z_speed: float = 0.0
 var _last_tap_ms: int = -DOUBLE_TAP_WINDOW_MS
 var _pit_slip_frames: int = 0
 var _fall_frames: int = 0
+var _ledge_push_frames: int = 0
+var ledge_z_speed: float = 0.0
+# On top of raised SwitchBlocks, walking over them instead of into them.
+var on_switch_blocks: bool = false
+# How far the sprite is lifted for standing on blocks, on top of elevation.
+var stand_height: float = 0.0
 
 @onready var shadow: Sprite2D = $Shadow
 @onready var shield_collider: CollisionShape2D = $ShieldCollider
@@ -81,7 +101,52 @@ func _physics_process(delta: float) -> void:
   var start: Vector2 = position
   super._physics_process(delta)
   _apply_pit(start)
+  _update_switch_blocks(delta)
   _sync_run_sword()
+
+
+# Called by a SwitchBlock that rises under us. Until we step off, every
+# switch block stops colliding with us; walls still do.
+func stand_on_switch_blocks() -> void:
+  if on_switch_blocks:
+    return
+  on_switch_blocks = true
+  for node: Node in get_tree().get_nodes_in_group("switch_block"):
+    add_collision_exception_with(node as PhysicsBody2D)
+
+
+# Steps down once we're clear of every raised block, and lifts the sprite
+# while we're up. Like LADX, only checked on the ground, so jumping off the
+# edge keeps us up until we land.
+func _update_switch_blocks(delta: float) -> void:
+  if on_switch_blocks and elevation == 0 and not _over_raised_switch_block():
+    on_switch_blocks = false
+    for node: Node in get_tree().get_nodes_in_group("switch_block"):
+      remove_collision_exception_with(node as PhysicsBody2D)
+    Sound.play(STEP_DOWN_SFX)
+  if on_switch_blocks:
+    stand_height = move_toward(
+      stand_height, SWITCH_BLOCK_HEIGHT, SWITCH_BLOCK_RISE_SPEED * delta
+    )
+  else:
+    stand_height = 0.0
+  sprite.position.y = -(elevation + stand_height)
+  shadow.position.y = -stand_height
+
+
+# Whether any part of us overlaps a raised switch block. Using the whole
+# body (not one point, as LADX does) means we never step down while still
+# partly inside a block. Tests the shapes directly rather than asking the
+# physics space, which doesn't see a block's collision until the frame after
+# it rises.
+func _over_raised_switch_block() -> bool:
+  for node: Node in get_tree().get_nodes_in_group("switch_block"):
+    var block: SwitchBlock = node as SwitchBlock
+    if block.raised and collision.shape.collide(
+      collision.global_transform, block.shape.shape, block.shape.global_transform
+    ):
+      return true
+  return false
 
 
 # Double-tapping the direction you're facing starts a roll.
@@ -132,6 +197,8 @@ func state_rolling(_delta: float) -> void:
 func state_default(delta: float) -> void:
   _walk()
   _update_sprite_direction(input_direction)
+  if _try_ledge_jump(false):
+    return
   _check_collisions(push_timer)
 
   # Handle animations
@@ -215,6 +282,9 @@ func state_run(_delta: float) -> void:
     _update_sprite_direction(input_direction)
   var collided: bool = move_and_slide()
   _check_collisions(push_timer)
+  # Running into a ledge jumps straight off instead of bonking.
+  if charging and _try_ledge_jump(true):
+    return
   if collided and charging and _hit_wall_head_on():
     _bonk()
     return
@@ -261,6 +331,20 @@ func state_bonk(delta: float) -> void:
   move_and_slide()
   if elevation == 0:
     shadow.visible = false
+    _change_state(state_default)
+
+
+# Hopping off a ledge. Like LADX, there's no steering and no tile collision
+# until we land. Unlike LADX, we don't land inside anything solid: if the
+# cliff is more than one tile deep, we stay in the air until we're past it.
+func state_ledge_jump(delta: float) -> void:
+  _play_animation("Carry" if carrying else "Jump")
+  ledge_z_speed -= LEDGE_JUMP_GRAVITY * delta
+  elevation = maxf(elevation + ledge_z_speed * delta, 0)
+  position += velocity * delta
+  if elevation == 0 and not _overlapping_solid():
+    shadow.visible = false
+    Sound.play(LAND_SFX)
     _change_state(state_default)
 
 
@@ -421,6 +505,7 @@ func _apply_pit(start: Vector2) -> void:
     elevation == 0
     and current_state != state_jump
     and current_state != state_bonk
+    and current_state != state_ledge_jump
     and current_state != state_fall
     and current_state != state_respawning
   )
@@ -455,6 +540,52 @@ func _fall_into_pit() -> void:
   _play_animation("Stand")
   sprite.stop()
   _change_state(state_fall)
+
+
+# LADX's ledge check (bank2.asm, around 02:7053): pushing into a ledge tile
+# that faces the way we're facing, while holding that way, for
+# LEDGE_PUSH_FRAMES in a row, hops us off it. Running skips the wait.
+# Returns whether we jumped.
+func _try_ledge_jump(running: bool) -> bool:
+  var dir: Vector2 = _ledge_ahead()
+  var pushing: bool = running or input_direction.dot(dir) > 0
+  if dir == Vector2.ZERO or dir != move_direction or not pushing:
+    _ledge_push_frames = 0
+    return false
+  _ledge_push_frames += 1
+  if not running and _ledge_push_frames < LEDGE_PUSH_FRAMES:
+    return false
+
+  _ledge_push_frames = 0
+  jump_peaked = false
+  velocity = dir * LEDGE_JUMP_SPEED
+  ledge_z_speed = LEDGE_JUMP_Z_SPEED
+  shadow.visible = true
+  Sound.play(LEDGE_JUMP_SFX)
+  _change_state(state_ledge_jump)
+  return true
+
+
+# The ledge direction of the tile we just walked into head-on, or
+# Vector2.ZERO if it isn't a ledge.
+func _ledge_ahead() -> Vector2:
+  for i: int in get_slide_collision_count():
+    var hit_info: KinematicCollision2D = get_slide_collision(i)
+    var map: Map = Map.of(hit_info.get_collider())
+    if map and hit_info.get_normal() == -move_direction:
+      # The contact point is on the tile's edge; step 1 px into it.
+      return map.ledge_direction(hit_info.get_position() + move_direction)
+  return Vector2.ZERO
+
+
+# Whether our body overlaps anything we'd normally collide with.
+func _overlapping_solid() -> bool:
+  var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+  query.shape = collision.shape
+  query.transform = collision.global_transform
+  query.collision_mask = collision_mask
+  query.exclude = [get_rid()]
+  return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 func _hit_wall_head_on() -> bool:

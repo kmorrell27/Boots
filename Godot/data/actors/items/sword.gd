@@ -83,6 +83,9 @@ func activate(u: Actor) -> void:
   user.on_hit.connect(queue_free.unbind(1))
   user.ray.add_exception(self)
   position = user.position
+  if player != null:
+    # Swing from up on top when standing on switch blocks.
+    position.y -= player.stand_height
 
   anim.play(str("Swing", user.sprite_direction))
   Sound.play(SOUNDS[randi() % SOUNDS.size()])

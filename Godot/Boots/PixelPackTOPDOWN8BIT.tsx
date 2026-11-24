@@ -6,6 +6,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -14,6 +15,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="true"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -22,6 +24,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -30,6 +33,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -38,6 +42,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -46,6 +51,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -54,6 +60,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -62,6 +69,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -70,6 +78,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -78,6 +87,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -86,6 +96,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -94,6 +105,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -102,6 +114,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -110,6 +123,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -118,6 +132,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -126,6 +141,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -134,6 +150,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -142,6 +159,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -150,6 +168,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -158,6 +177,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -166,6 +186,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -174,6 +195,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -182,6 +204,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -190,6 +213,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -198,6 +222,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -206,6 +231,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -214,6 +240,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -225,6 +252,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -233,6 +261,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -241,6 +270,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -249,6 +279,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -257,6 +288,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -265,6 +297,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -273,6 +306,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -281,6 +315,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -289,6 +324,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -297,6 +333,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -305,6 +342,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -313,6 +351,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -321,6 +360,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -329,6 +369,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -337,6 +378,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -345,6 +387,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -353,6 +396,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -361,6 +405,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -369,6 +414,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -377,6 +423,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -385,6 +432,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -393,6 +441,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -401,6 +450,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -409,6 +459,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -417,6 +468,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -425,6 +477,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -433,6 +486,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -441,6 +495,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -449,6 +504,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -457,6 +513,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -465,6 +522,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -473,6 +531,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -481,6 +540,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -489,6 +549,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -497,6 +558,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -505,6 +567,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -513,6 +576,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -521,6 +585,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -534,6 +599,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -542,6 +608,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -550,6 +617,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -558,6 +626,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -566,6 +635,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -579,6 +649,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -587,6 +658,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -595,6 +667,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -603,6 +676,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -611,6 +685,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -619,6 +694,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -627,6 +703,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -635,6 +712,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -643,6 +721,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -651,6 +730,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -659,6 +739,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -672,6 +753,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -680,6 +762,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -688,6 +771,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -696,6 +780,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -704,6 +789,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -712,6 +798,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -720,6 +807,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -728,6 +816,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -736,6 +825,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -744,6 +834,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -752,6 +843,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -760,6 +852,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -768,6 +861,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -776,6 +870,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -784,6 +879,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -792,6 +888,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -805,6 +902,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -813,6 +911,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -821,6 +920,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -829,6 +929,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -837,6 +938,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -845,6 +947,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -853,6 +956,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -861,6 +965,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -869,6 +974,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -877,6 +983,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -885,6 +992,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -893,6 +1001,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -901,6 +1010,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -909,6 +1019,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -917,6 +1028,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -925,6 +1037,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -939,6 +1052,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -947,6 +1061,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -955,6 +1070,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -963,6 +1079,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -971,6 +1088,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -979,6 +1097,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -987,6 +1106,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -995,6 +1115,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1003,6 +1124,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1011,6 +1133,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1019,6 +1142,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1027,6 +1151,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1035,6 +1160,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1043,6 +1169,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1051,6 +1178,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1059,6 +1187,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1072,6 +1201,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1080,6 +1210,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1088,6 +1219,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1096,6 +1228,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1104,6 +1237,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1112,6 +1246,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1120,6 +1255,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1128,6 +1264,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1136,6 +1273,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1144,6 +1282,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1152,6 +1291,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1160,6 +1300,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1168,6 +1309,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1176,6 +1318,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1184,6 +1327,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1192,6 +1336,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1205,6 +1350,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1213,6 +1359,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1221,6 +1368,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1229,6 +1377,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1237,6 +1386,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1245,6 +1395,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1253,6 +1404,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1261,6 +1413,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1269,6 +1422,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1277,6 +1431,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1285,6 +1440,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1293,6 +1449,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1301,6 +1458,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1309,6 +1467,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1317,6 +1476,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1325,6 +1485,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1337,6 +1498,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1345,6 +1507,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1353,6 +1516,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1361,6 +1525,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1369,6 +1534,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1377,6 +1543,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1385,6 +1552,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1393,6 +1561,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1401,6 +1570,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1409,6 +1579,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1417,6 +1588,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1425,6 +1597,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1433,6 +1606,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1441,6 +1615,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1449,6 +1624,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1457,6 +1633,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1471,6 +1648,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1479,6 +1657,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1487,6 +1666,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1495,6 +1675,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1503,6 +1684,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1511,6 +1693,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1519,6 +1702,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1527,6 +1711,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1535,6 +1720,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1543,6 +1729,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1551,6 +1738,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1559,6 +1747,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1567,6 +1756,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1575,6 +1765,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1583,6 +1774,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1591,6 +1783,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1605,6 +1798,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1613,6 +1807,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1621,6 +1816,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1629,6 +1825,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1637,6 +1834,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1645,6 +1843,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1653,6 +1852,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1661,6 +1861,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1669,6 +1870,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1677,6 +1879,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1685,6 +1888,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1693,6 +1897,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1701,6 +1906,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1709,6 +1915,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1717,6 +1924,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1725,6 +1933,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1739,6 +1948,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1747,6 +1957,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1755,6 +1966,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1763,6 +1975,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1771,6 +1984,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1779,6 +1993,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1787,6 +2002,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1795,6 +2011,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1803,6 +2020,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1811,6 +2029,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1819,6 +2038,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1827,6 +2047,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1835,6 +2056,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1843,6 +2065,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1851,6 +2074,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1859,6 +2083,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <animation>
@@ -1873,6 +2098,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1881,6 +2107,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1889,6 +2116,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1897,6 +2125,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1905,6 +2134,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1913,6 +2143,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1921,6 +2152,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1929,6 +2161,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1937,6 +2170,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1945,6 +2179,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1953,6 +2188,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1961,6 +2197,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1969,6 +2206,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1977,6 +2215,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1985,6 +2224,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -1993,6 +2233,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="3">
@@ -2004,6 +2245,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2016,6 +2258,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2027,6 +2270,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2038,6 +2282,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2049,6 +2294,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2057,6 +2303,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2065,6 +2312,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2073,6 +2321,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2081,6 +2330,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2089,6 +2339,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2097,6 +2348,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2105,6 +2357,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2113,6 +2366,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2121,6 +2375,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2129,6 +2384,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2137,6 +2393,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2148,6 +2405,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2156,6 +2414,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2167,6 +2426,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2178,6 +2438,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2189,6 +2450,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2197,6 +2459,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2205,6 +2468,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2216,6 +2480,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2227,6 +2492,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2235,6 +2501,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2243,6 +2510,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="true"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2251,6 +2519,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2259,6 +2528,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2267,6 +2537,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2275,6 +2546,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2283,6 +2555,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2294,6 +2567,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2305,6 +2579,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2313,6 +2588,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2324,6 +2600,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2335,6 +2612,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2343,6 +2621,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2354,6 +2633,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2362,6 +2642,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2370,6 +2651,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2378,6 +2660,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2386,6 +2669,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="true"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2394,6 +2678,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2402,6 +2687,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2410,6 +2696,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2418,6 +2705,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2426,6 +2714,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2434,6 +2723,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2442,6 +2732,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2450,6 +2741,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2458,6 +2750,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2466,6 +2759,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2474,6 +2768,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2482,6 +2777,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2490,6 +2786,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2498,6 +2795,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2506,6 +2804,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2514,6 +2813,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2522,6 +2822,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2530,6 +2831,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2538,6 +2840,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2546,6 +2849,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2554,6 +2858,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2572,6 +2877,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2583,6 +2889,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2594,6 +2901,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2605,6 +2913,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2613,6 +2922,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2621,6 +2931,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2629,6 +2940,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2637,6 +2949,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2645,6 +2958,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2653,6 +2967,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2661,6 +2976,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2669,6 +2985,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2677,6 +2994,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2685,6 +3003,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2693,6 +3012,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2701,6 +3021,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2719,6 +3040,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2730,6 +3052,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2741,6 +3064,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2752,6 +3076,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2760,6 +3085,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2768,6 +3094,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2776,6 +3103,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2784,6 +3112,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2792,6 +3121,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2800,6 +3130,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2808,6 +3139,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2816,6 +3148,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2824,6 +3157,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2832,6 +3166,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2840,6 +3175,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2848,6 +3184,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2866,6 +3203,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2877,6 +3215,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2888,6 +3227,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -2899,6 +3239,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2907,6 +3248,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2915,6 +3257,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2923,6 +3266,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2931,6 +3275,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2939,6 +3284,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2947,6 +3293,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2955,6 +3302,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2963,6 +3311,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2971,6 +3320,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2979,6 +3329,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2987,6 +3338,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -2995,6 +3347,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -3012,6 +3365,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -3023,6 +3377,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -3034,6 +3389,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
   <objectgroup draworder="index" id="2">
@@ -3045,6 +3401,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3053,6 +3410,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3061,6 +3419,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3069,6 +3428,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3077,6 +3437,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3085,6 +3446,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3093,6 +3455,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3101,6 +3464,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3109,6 +3473,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3117,6 +3482,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3125,6 +3491,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3133,6 +3500,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3141,6 +3509,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3149,6 +3518,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3157,6 +3527,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3165,6 +3536,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3173,6 +3545,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3181,6 +3554,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3189,6 +3563,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3197,6 +3572,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3205,6 +3581,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3213,6 +3590,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3221,6 +3599,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3229,6 +3608,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3237,6 +3617,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3245,6 +3626,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3253,6 +3635,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3261,6 +3644,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3269,6 +3653,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3277,6 +3662,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3285,6 +3671,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3293,6 +3680,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3301,6 +3689,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3309,6 +3698,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3317,6 +3707,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3325,6 +3716,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3333,6 +3725,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3341,6 +3734,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3349,6 +3743,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3357,6 +3752,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3365,6 +3761,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3373,6 +3770,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3381,6 +3779,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3389,6 +3788,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3397,6 +3797,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3405,6 +3806,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3413,6 +3815,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3421,6 +3824,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3429,6 +3833,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3437,6 +3842,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3445,6 +3851,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3453,6 +3860,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3461,6 +3869,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3469,6 +3878,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3477,6 +3887,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3485,6 +3896,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3493,6 +3905,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3501,6 +3914,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3509,6 +3923,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3517,6 +3932,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3525,6 +3941,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3533,6 +3950,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3541,6 +3959,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3549,6 +3968,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3557,6 +3977,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3565,6 +3986,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3573,6 +3995,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3581,6 +4004,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3589,6 +4013,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3597,6 +4022,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3605,6 +4031,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3613,6 +4040,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3621,6 +4049,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3629,6 +4058,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3637,6 +4067,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3645,6 +4076,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3653,6 +4085,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3661,6 +4094,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3669,6 +4103,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3677,6 +4112,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3685,6 +4121,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3693,6 +4130,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3701,6 +4139,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3709,6 +4148,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3717,6 +4157,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3725,6 +4166,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3733,6 +4175,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3741,6 +4184,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3749,6 +4193,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3757,6 +4202,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3765,6 +4211,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3773,6 +4220,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3781,6 +4229,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3789,6 +4238,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3797,6 +4247,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3805,6 +4256,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3813,6 +4265,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3821,6 +4274,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3829,6 +4283,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3837,6 +4292,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3845,6 +4301,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3853,6 +4310,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3861,6 +4319,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3869,6 +4328,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3877,6 +4337,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3885,6 +4346,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3893,6 +4355,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3901,6 +4364,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3909,6 +4373,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3917,6 +4382,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3925,6 +4391,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3933,6 +4400,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3941,6 +4409,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3949,6 +4418,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3957,6 +4427,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3965,6 +4436,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3973,6 +4445,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3981,6 +4454,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3989,6 +4463,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -3997,6 +4472,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -4005,6 +4481,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -4013,6 +4490,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -4021,6 +4499,7 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
@@ -4029,167 +4508,200 @@
    <property name="is_cuttable" type="bool" value="false"/>
    <property name="is_exit" type="bool" value="false"/>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
    <property name="on_step" value=""/>
   </properties>
  </tile>
  <tile id="480">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="481">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="482">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="483">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="484">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="485">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="486">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="487">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="488">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="489">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="490">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="491">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="492">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="493">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="494">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="495">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="496">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="497">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="498">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="499">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="500">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="501">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="502">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="503">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="504">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="505">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="506">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="507">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="508">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="509">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="510">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <tile id="511">
   <properties>
    <property name="is_pit" type="bool" value="false"/>
+   <property name="ledge" value=""/>
   </properties>
  </tile>
  <wangsets>

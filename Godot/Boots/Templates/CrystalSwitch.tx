@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="CrystalSwitch">
+  <properties>
+   <property name="resPath" value="res://data/objects/crystal_switch.tscn"/>
+  </properties>
+  <point/>
+ </object>
+</template>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="Key">
+  <properties>
+   <property name="resPath" value="res://data/pickups/key.tscn"/>
+  </properties>
+  <point/>
+ </object>
+</template>

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/room_clear.gd" id="1_room_clear"]
+[ext_resource type="PackedScene" path="res://data/objects/door.tscn" id="2_door"]
+
+[node name="RoomClearDoor" type="Node2D"]
+script = ExtResource("1_room_clear")
+reveal = 2
+
+[node name="Door" parent="." instance=ExtResource("2_door")]

@@ -103,15 +103,15 @@
 </data>
  </layer>
  <objectgroup id="2">
-  <object id="1" template="Templates/Spawn.tx" x="639.804" y="687.436"/>
-  <object id="3" template="Templates/RoomClearKey.tx" x="639.32" y="646"/>
+  <object id="1" template="Templates/Spawn.tx" x="648" y="680"/>
+  <object id="3" template="Templates/RoomClearKey.tx" x="648" y="632"/>
   <object id="4" name="LockedDoor" x="632" y="584">
    <properties>
     <property name="resPath" value="res://data/objects/locked_door.tscn"/>
    </properties>
    <point/>
   </object>
-  <object id="5" template="Octorok.tx" x="697" y="624"/>
+  <object id="5" template="Octorok.tx" x="696" y="616"/>
   <object id="6" template="Templates/Block.tx" x="584" y="648"/>
  </objectgroup>
 </map>
