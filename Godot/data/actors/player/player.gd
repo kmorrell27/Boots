@@ -41,6 +41,12 @@ const LEDGE_JUMP_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Jump.wav"
 # rides up 4 px over about 9 frames as the blocks rise.
 const SWITCH_BLOCK_HEIGHT: float = 4.0
 const SWITCH_BLOCK_RISE_SPEED: float = SWITCH_BLOCK_HEIGHT / (9.0 / 60.0)
+# Pushing into a wall you face for this many frames with the sword held out
+# pokes it (see docs/ladx_reference.md).
+const SWORD_POKE_PUSH_FRAMES: int = 12
+# While poking, the sprite lunges this far toward a poke to the left or
+# right (LADX's wC13C). Up and down don't move.
+const SWORD_POKE_LUNGE: float = 3.0
 const STEP_DOWN_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
 const TAP_DIRECTIONS: Dictionary = {
   "left": Vector2.LEFT,
@@ -77,6 +83,9 @@ var show_shield: bool = false
 var roll_dir: Vector2 = Vector2.ZERO
 # The sword held out in front during a Pegasus Boots charge.
 var run_sword: Action = null
+# The sword held out after a swing to charge a spin attack, then spun.
+var charge_sword: Action = null
+var _wall_poke_frames: int = 0
 var bonk_z_speed: float = 0.0
 var _last_tap_ms: int = -DOUBLE_TAP_WINDOW_MS
 var _pit_slip_frames: int = 0
@@ -177,9 +186,16 @@ func hit(amount: float, pos: Vector2) -> void:
 func _change_state(new_state: Callable) -> void:
   # Rolling speeds up the sprite; make sure it's restored however we leave.
   sprite.speed_scale = 1
+  # Undo a poke's lunge.
+  sprite.position.x = 0
   # A charge only carries over between running and jumping.
   if new_state != state_run and new_state != state_jump:
     charging = false
+  # The spin sword is put away once we're neither charging nor spinning it.
+  if new_state != state_sword_charge and new_state != state_spin:
+    if is_instance_valid(charge_sword):
+      charge_sword.queue_free()
+    charge_sword = null
   super._change_state(new_state)
 
 
@@ -353,6 +369,87 @@ func state_swing(_delta: float) -> void:
   _play_animation("Swing")
 
 
+# Holding the sword out after a swing, charging a spin attack. Like
+# drawing the bow, we can walk but keep facing the same way. Letting go
+# spins once it's charged, and just lowers the sword before that.
+func state_sword_charge(_delta: float) -> void:
+  if not is_instance_valid(charge_sword):
+    _change_state(state_default)
+    return
+  # We can't move while poking, and letting go waits for the poke to end.
+  if charge_sword.get("poking"):
+    velocity = Vector2.ZERO
+    _wall_poke_frames = 0
+    show_poke()
+    return
+  sprite.position.x = 0
+  if not Input.is_action_pressed("y"):
+    if charge_sword.get("charged"):
+      _change_state(state_spin)
+      charge_sword.call("spin")
+    else:
+      _change_state(state_default)
+    return
+  _walk()
+  _check_collisions()
+  _play_animation("Walk" if velocity else "Stand")
+  if not velocity:
+    sprite.stop()
+  # LADX's wall poke (bank2.asm, around 02:72FA): the count only runs on
+  # frames we push into a wall the way we face.
+  var pushing: bool = (
+    input_direction.dot(move_direction) > 0
+    and is_on_wall()
+    and test_move(transform, move_direction)
+  )
+  _wall_poke_frames = _wall_poke_frames + 1 if pushing else 0
+  if _wall_poke_frames >= SWORD_POKE_PUSH_FRAMES:
+    _wall_poke_frames = 0
+    charge_sword.call("poke_wall")
+
+
+# Spinning the sword. We can't move; the sword ends the spin.
+func state_spin(_delta: float) -> void:
+  velocity = Vector2.ZERO
+  if not is_instance_valid(charge_sword):
+    _change_state(state_default)
+
+
+# Called by the sword at the end of a swing. If the button is still held,
+# keeps it out to charge a spin attack. Returns whether it did.
+func hold_sword(held: Action) -> bool:
+  if current_state != state_swing or not Input.is_action_pressed("y"):
+    return false
+  _change_state(state_sword_charge)
+  charge_sword = held
+  _wall_poke_frames = 0
+  return true
+
+
+# Turns with the spinning sword, as Link does in LADX. Diagonals keep the
+# last way we faced.
+func face_spin(dir: Vector2) -> void:
+  if dir.x != 0 and dir.y != 0:
+    return
+  move_direction = dir
+  _show_swing_end()
+
+
+# The poke pose: held still on the arm-out swing frame, lunging toward a
+# poke to the side, as LADX does. Also called by the sword the moment a
+# poke starts, so the walk cycle never shows for a frame.
+func show_poke() -> void:
+  _show_swing_end()
+  sprite.position.x = move_direction.x * SWORD_POKE_LUNGE
+
+
+# Holds the last (arm-out) frame of the swing animation.
+func _show_swing_end() -> void:
+  _play_animation("Swing")
+  sprite.pause()
+  sprite.frame = sprite.sprite_frames.get_frame_count(sprite.animation) - 1
+
+
 func state_arrow(_delta: float) -> void:
   if !Input.is_action_pressed("x"):
     sprite.stop()
@@ -487,11 +584,15 @@ func _sync_run_sword() -> void:
 
 # Enemies ahead meet the held-out sword before they can touch us.
 func _touch_actor(actor: Actor) -> void:
+  var held: Action = run_sword if is_instance_valid(run_sword) else charge_sword
   if (
-    is_instance_valid(run_sword)
+    is_instance_valid(held)
     and (actor.global_position - global_position).dot(move_direction) > 0
   ):
-    run_sword.strike(actor)
+    if held == charge_sword and current_state == state_sword_charge:
+      held.call("strike_held", actor)
+    else:
+      held.strike(actor)
     return
   super._touch_actor(actor)
 

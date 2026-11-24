@@ -325,6 +325,65 @@ pop-off:
 - **Link's shield**, facing the rock: plays `JINGLE_SHIELD_TING` and pops the
   rock off the same way, without the poke sound. It is not reflected.
 
+## Spin attack
+
+**Charging** (`bank2.asm`, around `02:42EE`): when a swing ends with the
+button still held, the sword goes to `SWORD_ANIMATION_STATE_HOLDING`, held
+out in front. Link can walk but keeps facing the same way. Each frame held
+adds 1 to `wSwordCharge`, up to `MAX_SWORD_CHARGE` (`$28`, 40 frames), and
+reaching it plays `JINGLE_CHARGING_SWORD`. The held sword hurts enemies it
+touches, and hurting one resets the charge (`bank3.asm`, around `03:715E`
+and `03:7476`). Running with the Pegasus Boots also resets it.
+
+**Poking:** `wC16D` is a 12-frame (`$0C`) poke countdown. While it runs,
+`UpdateLinkAnimation` (`label_002_476B`) shows the sword in
+`SWORD_ANIMATION_STATE_SWING_MIDDLE` and Link can't move. Every frame,
+`label_002_4827` overwrites the walk animation with a fixed arm-out pose
+(`LINK_ANIMATION_STATE_HOOKSHOT_CHAIN_*` in `LinkDirectionToLinkAnimationState1`),
+and `wC13C` shifts Link's sprite 3 px toward a poke to the left or right
+(none up or down). While just holding, that table says `HIDDEN` (leave the
+animation alone), so Link walks, in place against a wall, since holding
+skips the push check. The sword offset
+tables (`LinkDirectionTo_wC13A`/`wC139`) put that pose further out than
+holding: 8 px for left and right, 5 px up, 3 px down. When the countdown
+ends the sword goes back to being held if the button still is. Each poke
+also resets `wSwordCharge`. Pokes start when the held sword (`wC16A` =
+5, never while running with the boots):
+- **hits an enemy** (`bank3.asm`, `03:7159`, and the recoil path at
+  `03:7486`);
+- **cuts a bush or similar** (`bank0.asm`, around `00:1643`);
+- **is pushed into a wall** (`ApplyCollisionWithObject`, `bank2.asm`
+  around `02:72FA`): Link must face the wall, and `wC1C3` counts the
+  frames he pushes. It is cleared on any frame without a collision, and
+  at 12 the poke starts. `CheckItemsSwordCollision` then plays
+  `JINGLE_SWORD_POKING`, or `NOISE_SFX_CLINK` for objects `$90`-`$9F`.
+
+**Releasing** (`.lowerSword`): below full charge the sword is just put
+away. At full charge `wIsUsingSpinAttack` is set to `USING_SPIN_ATTACK_MAX`
+(`$20`) and `NOISE_SFX_SPIN_ATTACK` plays.
+
+**The spin** (`UpdateSpinAttackAnimation`, `bank2.asm`): Link can't move
+(`hLinkInteractiveMotionBlocked`). Every frame the counter goes down by 1,
+and by 1 more when `hFrameCounter & 3` is 0, so the spin lasts about 26
+frames. The sword's position is `counter >> 2`, an index into
+`LinkDirectionToSwordAnimationState` and `LinkDirectionToAbsolute` (8 bytes
+per facing direction, read row by row despite the table's column comments).
+Run through `LinkDirectionToSwordDirection`, that gives 8 sword directions,
+starting 45° past the facing direction and ending on it:
+
+| Facing | Sword directions, in order |
+|---|---|
+| Right | down-right, down, down-left, left, up-left, up, up-right, right (clockwise) |
+| Left | down-left, down, down-right, right, up-right, up, up-left, left |
+| Up | up-left, left, down-left, down, down-right, right, up-right, up |
+| Down | down-right, right, up-right, up, up-left, left, down-left, down |
+
+Link's sprite turns with the sword. The hit area is fixed while spinning:
+`wC141`/`wC143` = `$18`, compared against the distance from Link's center,
+so anything within 24 px on both axes is hit. The sword also runs
+`CheckStaticSwordCollision` at each step, cutting grass all the way round.
+No ledge jumps happen during a spin.
+
 ## Where this lives in the Godot project
 
 | Behaviour | Code |
@@ -345,6 +404,8 @@ pop-off:
 | Blocks falling in pits | `FALL_*` constants, `finish()`, `_fall()` and `_physics_process` in `data/objects/block.gd`; restored by `_reset()` on room entry |
 | Ledges | `ledge` tile property (`up`/`down`/`left`/`right`, set in Tiled); `ledge_direction()` in `core/map.gd`; `LEDGE_*` constants, `_try_ledge_jump` and `state_ledge_jump` in `player.gd` |
 | Octorok rock (pop-off from walls and hits, removed offscreen) | `WALL_*` constants, `_pop_off` and `_physics_process` in `data/actors/items/rok.gd` |
+| Spin attack (charge, spin, hit box, turning) | `MAX_CHARGE`, `SPIN_*` constants, `_process_hold`, `spin()` and `_process_spin` in `data/actors/items/sword.gd`; `state_sword_charge`, `state_spin`, `hold_sword` and `face_spin` in `player.gd` |
+| Sword poking (enemies, walls) | `POKE_FRAMES`, `POKE_POSES`, `strike_held`, `poke` and `poke_wall` in `sword.gd`; `SWORD_POKE_PUSH_FRAMES`, `SWORD_POKE_LUNGE`, `show_poke` and the wall check in `state_sword_charge` in `player.gd` |
 
 ## Where the Godot version differs on purpose
 
@@ -399,3 +460,25 @@ pop-off:
   - A rock that leaves the screen is removed. LADX unloads entities on room
     transitions instead.
   - The wall sound is `LA_Sword_Tap.wav`.
+- **Spin attack:**
+  - It does double damage (`SPIN_DAMAGE_SCALE`). LADX's spin damage
+    wasn't checked in the disassembly.
+  - Sword poses come from the existing swing animations, plus one new
+    down-right pose.
+  - Grass is cut in the tile the sword points into at each step, not with
+    LADX's static sword collision points.
+  - Each enemy is hit at most once per spin.
+  - Not implemented: a visual cue when it's fully charged (only the
+    sound plays).
+- **Poking:**
+  - Any solid body the player pushes into counts as a wall, including
+    blocks. The poke sound is `LA_Sword_Tap.wav`; there's no separate
+    clink for special objects.
+  - Hitting an enemy's shield pokes too, at most once per poke.
+  - Cutting grass with the held sword doesn't poke.
+  - The poke pose doesn't use LADX's offsets (8 px out for left and
+    right, 5 up, 3 down), which leave a gap from these sprites' hands.
+    The player shows the last swing frame (arm out) with the sword in the
+    swing's last pose, so the sword moves 3 px for left and right, 1 px
+    up, and not at all down. The 3 px lunge is applied on top, to the
+    sprite and the sword together.
