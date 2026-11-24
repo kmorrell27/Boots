@@ -26,9 +26,22 @@ var target_cell_position: Vector2i:
 @onready var liftable: Liftable = $Liftable
 
 
+func _init() -> void:
+  blast = true
+
+
+# The explosion shape is only enabled while exploding, so this does nothing
+# until then.
+func _physics_process(_delta: float) -> void:
+  strike_overlapping()
+
+
 func activate(u: Actor) -> void:
   user = u
   actor_type = user.actor_type
+  # The explosion hits both the player's side and enemies.
+  set_collision_mask_value(2, true)
+  set_collision_mask_value(3, true)
   liftable.lifted.connect(_on_lifted)
   liftable.thrown.connect(_on_thrown)
   position = target_cell_position
@@ -72,6 +85,7 @@ func _on_explosion_finished() -> void:
 
 
 func _on_body_entered(body: Object) -> void:
+  # Actors are struck in _physics_process.
   var map: Map = Map.of(body)
   if map != null:
     map.slash(map.local_to_map(map.to_local(global_position)))

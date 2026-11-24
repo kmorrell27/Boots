@@ -491,7 +491,7 @@ func _touch_actor(actor: Actor) -> void:
     is_instance_valid(run_sword)
     and (actor.global_position - global_position).dot(move_direction) > 0
   ):
-    run_sword.call("strike", actor)
+    run_sword.strike(actor)
     return
   super._touch_actor(actor)
 

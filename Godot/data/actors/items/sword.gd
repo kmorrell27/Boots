@@ -42,6 +42,7 @@ var target_cell_position: Vector2i:
 
 func _physics_process(_delta: float) -> void:
   if not holding:
+    strike_overlapping()
     return
   if not is_instance_valid(user):
     queue_free()
@@ -54,6 +55,11 @@ func _physics_process(_delta: float) -> void:
   sword_sprite.rotation = pose[1]
   hitbox.position = pose[2]
   hitbox.scale = pose[3]
+  # Held out, the blade keeps hitting whatever stays on it; strike() waits
+  # out each hurt state between hits.
+  for body: Node2D in get_overlapping_bodies():
+    if body is Actor:
+      strike(body as Actor)
 
 
 # Holds the sword out in front of u until freed, hitting enemies it touches.
@@ -66,13 +72,6 @@ func hold(u: Actor) -> void:
   _physics_process(0)
 
 
-# Hits actor unless it's on our side or still reeling from the last hit.
-func strike(actor: Actor) -> void:
-  if actor.actor_type == actor_type or actor.current_state == actor.state_hurt:
-    return
-  actor.hit(damage, user.position)
-
-
 func activate(u: Actor) -> void:
   user = u
   actor_type = user.actor_type
@@ -82,6 +81,7 @@ func activate(u: Actor) -> void:
   # on_hit passes the user's health, which queue_free doesn't take
   user.on_hit.connect(queue_free.unbind(1))
   user.ray.add_exception(self)
+  set_collision_mask_value(3 if actor_type == "Player" else 2, true)
   position = user.position
   if player != null:
     # Swing from up on top when standing on switch blocks.
@@ -101,8 +101,8 @@ func _on_swing_finished() -> void:
 
 
 func _on_body_entered(body: Object) -> void:
-  if holding and body is Actor:
-    strike(body as Actor)
+  # Actors are struck by polling overlaps in _physics_process.
+  if body is Actor:
     return
   var map: Map = Map.of(body)
   if map != null:

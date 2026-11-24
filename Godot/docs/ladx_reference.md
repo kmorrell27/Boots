@@ -166,6 +166,52 @@ held twice) then hidden, 96 frames (1.6 s) in all.
 a heart (`wSubtractHealthBuffer` += 4; health is in 1/8 hearts). Some pits
 (`OBJ_PHYSICS_PIT_WARP`) instead drop Link to the room below.
 
+### Other entities and pits
+
+`ApplyEntityInteractionWithBackground` (`entities/bank3.asm`, around
+`03:799C`) handles every other entity. At Z > 0 pits are ignored. On the
+ground, an entity only falls (`.fall`, status `ENTITY_STATUS_FALLING`) if its
+`wEntitiesIgnoreHitsCountdownTable` entry is nonzero, i.e. it's being knocked
+back or was thrown while stunned. Otherwise the collision check (around
+`03:7B6F`) treats pits and lava as **walls**. BowWow, the Rooster, heart
+containers and Marin never fall.
+
+- **Pots and rocks** (`LiftableRockEntityHandler`): thrown with status
+  `ACTIVE` and ignore-hits 0 (`func_014_53A3`, `bank14.asm`), so they never
+  fall. They fly over pits and shatter when they land, on a pit or not.
+- **Bombs** (`03_bomb.asm`): also thrown or placed as `ACTIVE` with
+  ignore-hits 0, so they never fall in a pit either. The only exception is the
+  Yarna Desert quicksand hole (`CheckForEntityFallingDownQuicksandHole`).
+- **Pushed blocks** (`PushedBlockEntityHandler`, `03_pushed_block.asm`): when
+  the push finishes (33 frames, `$21`), the block sets ignore-hits and runs
+  the background check once, so a block pushed onto a pit falls in.
+- Thrown stunned enemies (status `THROWN`, ignore-hits 2 in
+  `EntityThrownHandler`) and knocked-back enemies also fall.
+
+**Why walking enemies stop at pits but knockback drops them in:** both checks
+read the same per-entity timer, `wEntitiesIgnoreHitsCountdownTable`. At 0
+(walking) a pit is a wall and nothing falls. Anything that knocks an enemy
+back starts it, which turns the pit into open floor and lets `.fall` fire:
+`EnemyCollidedWithSword` sets it to 16 frames with recoil velocity (32 for a
+power hit), and `ConfigureEntityRecoil` → `StartIgnoringHitsForEntity` sets
+10. The fall check uses the tile under the entity, so it falls once its
+center is over the pit. Walls are probed at `EntityCollisionPointsX/Y`,
+about 5–6 px ahead of the entity's center in the direction it moves.
+Moldorm always treats pits as walls.
+
+**Octoroks and Moblins** keep the `$6F` countdown instead of `$48`, so they
+spend 48 frames flailing (`SetEntityVariantForDirection_03` called three
+times a frame, i.e. the walk animation at triple speed) before the 64-frame
+fall.
+
+**Falling** (`EntityFallHandler`): the countdown is set to `$48` (`$2F` for
+knocked-back enemies). Above `$40` the entity keeps running its own handler,
+so a pushed block sits still for 8 frames. From `$3F` it plays
+`JINGLE_ITEM_FALLING` and animates in 16-frame steps (sprite variant =
+countdown >> 4): full size, then medium (tile `$3E`, 4 px lower), then small
+(tile `$24`) for 32 frames, then it's unloaded. It drifts toward the pit
+tile's center at 6, 3, 1, 0 (1/16 px/frame) per step.
+
 ## Ledges (jumping off cliffs)
 
 Ledges are solid tiles with a direction: `OBJ_PHYSICS_LEDGE` (`$D0`) plus
@@ -254,6 +300,31 @@ physics only runs on the ground, so jumping off keeps Link up until he lands.
 wrecking ball ignore switch blocks. The hookshot chain ignores them while Link
 is standing on one. Everything else treats raised blocks as walls.
 
+## Octorok rocks
+
+**`SpawnOctorokRock`** (`entities/03_moblin.asm`): the rock starts 8 px in
+front of the Octorok and flies at `$20` (2 px/frame, 120 px/s).
+
+**`OctorokRockEntityHandler`** (`entities/bank3.asm`) moves it with the
+arrow code, **`ArrowRenderAndMove`** (`entities/03_arrow.asm`). It never
+bounces around. On hitting a wall:
+- Both X and Y speeds are negated and divided by 8 (`.enemyProjectileBounce`,
+  then `EntityBounceOffWallY` and `EntityBounceOffWallX`). Player arrows
+  divide by 4 instead.
+- Z speed is set to `$10` (1 px/frame up), and gravity applies
+  (`func_003_6B7B`). Nothing stops it at the ground.
+- `JINGLE_SWORD_POKING` plays.
+- A countdown is set to `$18`. While it runs the rock can't hit Link, and it
+  is unloaded at 1, so it lasts 23 frames (`ArrowRockAfterHittingWall`).
+  Unlike arrows, rocks don't spin.
+
+**`CheckLinkCollisionWithProjectile`** (`entities/bank3.asm`) uses the same
+pop-off:
+- **Hitting Link:** damages him (`func_003_6CC0`), then the rock pops off as
+  if it hit a wall. Moblin arrows and laser beams are removed instead.
+- **Link's shield**, facing the rock: plays `JINGLE_SHIELD_TING` and pops the
+  rock off the same way, without the poke sound. It is not reflected.
+
 ## Where this lives in the Godot project
 
 | Behaviour | Code |
@@ -270,7 +341,10 @@ is standing on one. Everything else treats raised blocks as walls.
 | Crystal switch, switch blocks | `data/objects/crystal_switch.gd`, `data/objects/switch_block.gd`; shared state `Global.switch_blocks_toggled` |
 | Standing on switch blocks | `SWITCH_BLOCK_*` constants, `stand_on_switch_blocks` and `_update_switch_blocks` in `player.gd` |
 | Pits | `is_pit` tile property (set in Tiled); `is_pit()` in `core/map.gd`; `PIT_*`/`FALL_*` constants, `_apply_pit` and `state_fall` in `player.gd` |
+| Enemies and pits | `PIT_*` constants, `_move_on_ground`, `_try_fall_into_pit` and `state_pit_fall` in `core/actor.gd` (knockback = `state_hurt`/`state_bounce`); `pit_fall_delay`/`pit_fall_anim_speed` set in `_init` of `data/actors/enemies/octorok.gd` |
+| Blocks falling in pits | `FALL_*` constants, `finish()`, `_fall()` and `_physics_process` in `data/objects/block.gd`; restored by `_reset()` on room entry |
 | Ledges | `ledge` tile property (`up`/`down`/`left`/`right`, set in Tiled); `ledge_direction()` in `core/map.gd`; `LEDGE_*` constants, `_try_ledge_jump` and `state_ledge_jump` in `player.gd` |
+| Octorok rock (pop-off from walls and hits, removed offscreen) | `WALL_*` constants, `_pop_off` and `_physics_process` in `data/actors/items/rok.gd` |
 
 ## Where the Godot version differs on purpose
 
@@ -285,8 +359,8 @@ is standing on one. Everything else treats raised blocks as walls.
   - the boots' held sword cutting grass and bushes
   - the bonk's impact effect
   - pot-smash and bump sounds (no sound files for them yet)
-  - the pit fall sound (no sound file yet), pit invincibility frames, warp
-    pits, and enemies or thrown objects falling into pits
+  - the pit fall sound (no sound file yet), pit invincibility frames, and
+    warp pits
 - **Switch blocks:**
   - Stepping off is checked against the player's whole body, not one point,
     so the player is never left partly inside a block. They stay up while
@@ -297,6 +371,16 @@ is standing on one. Everything else treats raised blocks as walls.
   - The step-off sound is `LA_Link_Land.wav` (no footstep sound file yet).
   - The crystal is hit by the sword, arrows and bomb blasts, with a 0.5 s
     cooldown. LADX's exact hit rules and timing weren't checked.
+- **Enemy pit fall:** "knocked back" means the hurt or bounce state
+  (`KB_TIME`, 12 frames) rather than LADX's ignore-hits timer. Pits block
+  walking with one probe 6 px ahead of the center. During the pre-fall
+  delay the enemy stands still with its current animation sped up, instead
+  of running its own handler. The shrink uses the enemy's own sprite. Only
+  enemies that move through `_move_on_ground` (the Octorok so far) stop at
+  pits.
+- **Block pit fall** shrinks the block sprite (1, 0.75, 0.5, 0.5) instead of
+  LADX's dedicated tiles, and skips the drift to the pit's center since
+  blocks are already grid-aligned.
 - **Pit fall** shrinks the normal standing sprite instead of using dedicated
   falling frames.
 - **Ledges:**
@@ -310,3 +394,8 @@ is standing on one. Everything else treats raised blocks as walls.
   - The jump sound is `LA_Link_Jump.wav`; LADX plays `JINGLE_FALL_DOWN`.
   - The feather's `Jump` animation is used (`Carry` while carrying).
   - Only the player jumps ledges.
+- **Octorok rocks:**
+  - A shield reflects the rock back at enemies instead of popping it off.
+  - A rock that leaves the screen is removed. LADX unloads entities on room
+    transitions instead.
+  - The wall sound is `LA_Sword_Tap.wav`.

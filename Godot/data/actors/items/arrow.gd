@@ -39,6 +39,12 @@ func cleanup() -> void:
 
 
 func _on_body_entered(body: Object) -> void:
+  if body is Actor:
+    # Stops on whatever it touches, hurt or not; a shield just stops it.
+    if strike(body as Actor) != Contact.NONE:
+      set_deferred("monitoring", false)
+      cleanup()
+    return
   set_deferred("monitoring", false)
   (user as Player)._on_can_shoot_again.call()
   emit_signal("on_hit")

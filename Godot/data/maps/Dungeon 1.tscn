@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://data/objects/locked_door.tscn" id="dataobjectslockeddoor"]
 [ext_resource type="PackedScene" path="res://data/objects/room_clear_key.tscn" id="dataobjectsroomclearkey"]
 
-[ext_resource type="Texture2D" path="res://data/maps/PixelPackTOPDOWN8BIT.png" id="PixelPackTOPDOWN8BIT"]
+[ext_resource type="Texture2D" path="res://data/maps/PixelPackTOPDOWN8BIT_GBC.png" id="PixelPackTOPDOWN8BIT"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0"]
 texture = ExtResource("PixelPackTOPDOWN8BIT")

@@ -7,17 +7,22 @@ const ROK_PROJECTILE: PackedScene = preload("res://data/actors/items/rok.tscn")
 @export var wait2_time: float = 1.0
 
 
+# LADX gives Octoroks a longer pit fall: they flail (walk animation at
+# triple speed) for 48 frames first.
+func _init() -> void:
+  pit_fall_delay = 48
+  pit_fall_anim_speed = 3.0
+
+
 func state_default(_delta: float) -> void:
   move_direction = _get_random_direction()
   _change_state(state_move)
 
 
 func state_move(_delta: float) -> void:
-  if is_on_wall():
-    move_direction = -move_direction
-
   velocity = move_direction * speed
-  move_and_slide()
+  if _move_on_ground():
+    move_direction = -move_direction
 
   _check_collisions()
   _update_sprite_direction(move_direction)

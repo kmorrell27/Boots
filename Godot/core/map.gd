@@ -106,6 +106,14 @@ static func of(body: Object) -> Map:
   return layer.get_parent() as Map if layer else null
 
 
+# The Map that node is inside, or null.
+static func containing(node: Node) -> Map:
+  var parent: Node = node.get_parent()
+  while parent and not parent is Map:
+    parent = parent.get_parent()
+  return parent as Map
+
+
 # Turns a freshly instantiated map scene into a Map. A scene whose root is
 # already a Map holding TileMapLayers is returned unchanged. Anything else,
 # such as Tiled's Godot export (a plain Node2D root with a TileMap child and

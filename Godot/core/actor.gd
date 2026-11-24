@@ -15,6 +15,16 @@ static var LAND_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
 static var KB_TIME: float = 0.2
 static var KB_AMT: int = 100
 
+# Enemies and pits, as in LADX (see docs/ladx_reference.md, "Other entities
+# and pits"). Walking, a pit is a wall; knocked back, an enemy falls in.
+# How far ahead of our center a walking enemy checks for a pit.
+const PIT_WALL_PROBE: float = 6.0
+# The fall, in frames: pit_fall_delay frames still, then shrinking steps.
+const PIT_FALL_STEP_FRAMES: int = 16
+const PIT_FALL_SCALES: Array[float] = [1.0, 0.75, 0.5, 0.5]
+# Drift toward the pit's center during each step, in px/frame.
+const PIT_FALL_DRIFT: Array[float] = [6.0 / 16, 3.0 / 16, 1.0 / 16, 0.0]
+
 const DIRECTION_NAMES: Dictionary = {
   Vector2.LEFT: "Left",
   Vector2.RIGHT: "Right",
@@ -27,6 +37,10 @@ const DIRECTION_NAMES: Dictionary = {
 @export var hearts: float = 1.0
 @export var damage: float = 0.5
 @export var hit_sfx: AudioStreamWAV = preload("res://data/sfx/LA_Enemy_Hit.wav")
+# Frames an enemy keeps going after being knocked into a pit before it
+# starts to shrink, and how fast its animation runs meanwhile.
+@export var pit_fall_delay: int = 8
+@export var pit_fall_anim_speed: float = 1.0
 
 var current_action_node: Action = null
 var current_state: Callable = state_default
@@ -42,6 +56,8 @@ var sprite_direction: String:
 var charging: bool = false
 var ray: RayCast2D
 var is_defending: bool = false
+var _pit_fall_frames: int = 0
+var _pit_center: Vector2
 
 @onready var health: float = hearts
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -75,6 +91,8 @@ func state_default(_delta: float) -> void:
 func state_hurt(_delta: float) -> void:
   _set_hurt_flash(true)
   move_and_slide()
+  if _try_fall_into_pit():
+    return
 
   if elapsed_state_time > KB_TIME:
     if health <= 0:
@@ -86,6 +104,8 @@ func state_hurt(_delta: float) -> void:
 # Knocked back without taking damage.
 func state_bounce(_delta: float) -> void:
   move_and_slide()
+  if _try_fall_into_pit():
+    return
 
   if elapsed_state_time > KB_TIME:
     _change_state(state_default)
@@ -102,8 +122,57 @@ func drown() -> void:
   _change_state(state_drown)
 
 
+func state_pit_fall(_delta: float) -> void:
+  _pit_fall_frames += 1
+  if _pit_fall_frames <= pit_fall_delay:
+    return
+  var shrink_frames: int = _pit_fall_frames - pit_fall_delay - 1
+  var step: int = floori(float(shrink_frames) / PIT_FALL_STEP_FRAMES)
+  if step >= PIT_FALL_SCALES.size():
+    defeated.emit()
+    queue_free()
+    return
+  sprite.stop()
+  sprite.speed_scale = 1.0
+  sprite.scale = Vector2.ONE * PIT_FALL_SCALES[step]
+  global_position = global_position.move_toward(_pit_center, PIT_FALL_DRIFT[step])
+
+
+# move_and_slide() for walking, except an enemy on the ground treats pits
+# as walls. Returns whether a wall or pit stopped us.
+func _move_on_ground() -> bool:
+  var start: Vector2 = global_position
+  move_and_slide()
+  if actor_type == "Enemy" and velocity != Vector2.ZERO:
+    var map: Map = Map.containing(self)
+    var probe: Vector2 = global_position + velocity.normalized() * PIT_WALL_PROBE
+    if map and map.is_pit(probe):
+      global_position = start
+      return true
+  return is_on_wall()
+
+
+# A knocked-back enemy whose center is over a pit falls in.
+func _try_fall_into_pit() -> bool:
+  if actor_type != "Enemy":
+    return false
+  var map: Map = Map.containing(self)
+  if map == null or not map.is_pit(global_position):
+    return false
+  _pit_center = map.cell_center(global_position)
+  _pit_fall_frames = 0
+  velocity = Vector2.ZERO
+  collision.set_deferred("disabled", true)
+  _change_state(state_pit_fall)
+  sprite.speed_scale = pit_fall_anim_speed
+  sprite.play()
+  return true
+
+
 # Setup hit state and switch
 func hit(amount: float, pos: Vector2) -> void:
+  if current_state == state_pit_fall:
+    return
   velocity = (position - pos).normalized() * KB_AMT
   health -= amount
   Sound.play(hit_sfx)
@@ -187,8 +256,6 @@ func _check_collisions(push_timer: float = 0.0) -> void:
       call(on_step)
   elif other is Actor:
     _touch_actor(other as Actor)
-  elif other is Action:
-    _touch_action(other as Action)
   elif other is LockedDoor:
     (other as LockedDoor).maybe_unlock(self)
   elif other is Block:
@@ -216,27 +283,15 @@ func _aim_collision_probes(direction: Vector2) -> void:
 func _touch_actor(actor: Actor) -> void:
   if actor.actor_type == actor_type or actor.damage <= 0:
     return
-  if _blocks(actor):
+  if blocks(actor):
     actor.hit(0, position)
   else:
     hit(actor.damage, actor.position)
 
 
-func _touch_action(action: Action) -> void:
-  if action.actor_type == actor_type or action.damage <= 0:
-    return
-  if _blocks(action):
-    _bounce_or_cleanup(action)
-    return
-  hit(action.damage, action.position)
-  # TODO - Make this a subclass I can check against
-  if action.has_method("cleanup"):
-    action.call("cleanup")
-
-
 # Whether our shield stops other: we're defending and it's on the side
 # we're facing.
-func _blocks(other: Node2D) -> bool:
+func blocks(other: Node2D) -> bool:
   return (
     is_defending
     and (other.global_position - global_position).dot(move_direction) > 0
@@ -250,10 +305,3 @@ func _oneshot_vfx(frames: SpriteFrames) -> void:
   new_fx.sprite_frames = frames
   new_fx.play()
   get_parent().add_child(new_fx)
-
-
-func _bounce_or_cleanup(action: Action) -> void:
-  if action.has_method("bounce"):
-    action.call("bounce")
-  elif action.has_method("cleanup"):
-    action.call("cleanup")

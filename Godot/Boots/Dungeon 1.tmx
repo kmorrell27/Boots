@@ -3,7 +3,7 @@
  <editorsettings>
   <export target="../data/maps/Dungeon 1.tscn" format="tscn"/>
  </editorsettings>
- <tileset firstgid="1" source="PixelPackTOPDOWN8BIT.tsx"/>
+ <tileset firstgid="1" source="PixelPackTOPDOWN8BIT_GBC.tsx"/>
  <layer id="1" name="STATIC" width="112" height="45">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,241,242,242,242,242,242,242,242,242,242,242,242,242,242,242,243,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
