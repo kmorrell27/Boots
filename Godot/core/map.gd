@@ -5,6 +5,87 @@ extends TileMap
 
 enum Layer { STATIC, DYNAMIC }
 
+# Killed enemies stay dead until this many other rooms have been entered
+# (LADX's wRecentRooms; see docs/ladx_reference.md).
+const RECENT_ROOMS_SIZE: int = 6
+
+# One entry per enemy placed in the map: an untouched copy to respawn from
+# ("template"), the enemy currently standing in for it ("live"), and whether
+# it's been defeated since its room last left the recent list ("cleared").
+var _enemy_spawns: Array[Dictionary] = []
+# Rooms in the order they were first entered. Re-entering a room already
+# listed doesn't move it, and the oldest drops off when a new one is added.
+var _recent_rooms: Array[Vector2] = []
+
+
+func _notification(what: int) -> void:
+  # The copies never enter the tree, so they have to be freed by hand.
+  if what == NOTIFICATION_PREDELETE:
+    for spawn: Dictionary in _enemy_spawns:
+      (spawn.template as Node).free()
+
+
+# Remembers every enemy as placed, so rooms can bring them back. Call once,
+# before the map enters the tree.
+func record_enemy_spawns() -> void:
+  for child: Node in get_children():
+    var actor: Actor = child as Actor
+    if actor and actor.actor_type == "Enemy":
+      var spawn: Dictionary = {
+        "template": actor.duplicate(),
+        "live": actor,
+        "cleared": false,
+      }
+      _enemy_spawns.append(spawn)
+      actor.defeated.connect(_on_enemy_defeated.bind(spawn))
+
+
+# Reloads room's enemies on entering it, as Link's Awakening does: every
+# enemy that started there goes back to its starting spot, fresh, except the
+# ones killed while the room has been on the recent list.
+func respawn_enemies(room: Vector2) -> void:
+  _visit_room(room)
+  for spawn: Dictionary in _enemy_spawns:
+    var template: Actor = spawn.template
+    if _room_of_spawn(spawn) != room or spawn.cleared:
+      continue
+    var fresh: Actor = template.duplicate()
+    fresh.defeated.connect(_on_enemy_defeated.bind(spawn))
+    # Check before typing it: putting a freed node into an Actor variable is
+    # an error in itself.
+    var live: Actor = spawn.live if is_instance_valid(spawn.live) else null
+    if live and not live.is_queued_for_deletion():
+      # Take its place in the draw order, then remove it without it
+      # counting as defeated.
+      live.add_sibling(fresh)
+      live.queue_free()
+    else:
+      add_child(fresh)
+    spawn.live = fresh
+
+
+# LADX's UpdateRecentRoomsList: add room if it's new, and let the room that
+# drops off the end have its enemies back.
+func _visit_room(room: Vector2) -> void:
+  if room in _recent_rooms:
+    return
+  _recent_rooms.append(room)
+  if _recent_rooms.size() > RECENT_ROOMS_SIZE:
+    var evicted: Vector2 = _recent_rooms.pop_front()
+    for spawn: Dictionary in _enemy_spawns:
+      if _room_of_spawn(spawn) == evicted:
+        spawn.cleared = false
+
+
+func _on_enemy_defeated(spawn: Dictionary) -> void:
+  spawn.cleared = true
+  # It frees itself right after this; don't keep a reference to it.
+  spawn.live = null
+
+
+func _room_of_spawn(spawn: Dictionary) -> Vector2:
+  return GridCamera.world_to_grid(to_global((spawn.template as Actor).position))
+
 
 # The Map a physics collider belongs to. On maps exported from Tiled the
 # collider is one of the child TileMapLayer nodes, not the Map itself.
@@ -35,12 +116,15 @@ static func from_scene(root: Node) -> Map:
     return null
 
   root.remove_child(tile_map)
+  # The old root is about to be freed, so nothing should list it as owner.
+  tile_map.owner = null
   tile_map.set_script(load("res://core/map.gd"))
   var map: Map = tile_map as Map
   var root_2d: Node2D = root as Node2D
   var to_map: Transform2D = map.transform.affine_inverse()
   for child: Node in root.get_children():
     root.remove_child(child)
+    child.owner = null
     var child_2d: Node2D = child as Node2D
     if child_2d:
       child_2d.transform = to_map * child_2d.transform

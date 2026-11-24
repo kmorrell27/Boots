@@ -10,12 +10,14 @@ var old_position: Vector2
 var new_position: Vector2
 var move_timer: float = 0.0
 var original_position: Vector2
+var original_push_count: int
 
 @onready var ray: RayCast2D = $RayCast2D
 
 
 func _enter_tree() -> void:
   original_position = position
+  original_push_count = push_count
 
 
 func _ready() -> void:
@@ -56,6 +58,7 @@ func finish() -> void:
 
 func _reset() -> void:
   position = original_position
+  push_count = original_push_count
   old_position = position
   new_position = Vector2.ZERO
   state = State.STATIC

@@ -524,14 +524,9 @@
    <property name="on_step" value=""/>
   </properties>
   <animation>
-   <frame tileid="64" duration="250"/>
-   <frame tileid="65" duration="250"/>
-   <frame tileid="66" duration="250"/>
-   <frame tileid="66" duration="250"/>
-   <frame tileid="66" duration="250"/>
-   <frame tileid="65" duration="250"/>
-   <frame tileid="64" duration="250"/>
-   <frame tileid="64" duration="250"/>
+   <frame tileid="64" duration="750"/>
+   <frame tileid="65" duration="500"/>
+   <frame tileid="66" duration="750"/>
   </animation>
  </tile>
  <tile id="65">
@@ -667,14 +662,9 @@
    <property name="on_step" value=""/>
   </properties>
   <animation>
-   <frame tileid="80" duration="250"/>
-   <frame tileid="81" duration="250"/>
-   <frame tileid="82" duration="250"/>
-   <frame tileid="82" duration="250"/>
-   <frame tileid="82" duration="250"/>
-   <frame tileid="81" duration="250"/>
-   <frame tileid="80" duration="250"/>
-   <frame tileid="80" duration="250"/>
+   <frame tileid="80" duration="750"/>
+   <frame tileid="81" duration="500"/>
+   <frame tileid="82" duration="750"/>
   </animation>
  </tile>
  <tile id="81">
@@ -805,14 +795,9 @@
    <property name="on_step" value=""/>
   </properties>
   <animation>
-   <frame tileid="96" duration="250"/>
-   <frame tileid="97" duration="250"/>
-   <frame tileid="98" duration="250"/>
-   <frame tileid="98" duration="250"/>
-   <frame tileid="98" duration="250"/>
-   <frame tileid="97" duration="250"/>
-   <frame tileid="96" duration="250"/>
-   <frame tileid="96" duration="250"/>
+   <frame tileid="96" duration="750"/>
+   <frame tileid="97" duration="500"/>
+   <frame tileid="98" duration="750"/>
   </animation>
  </tile>
  <tile id="97">
@@ -1077,14 +1062,9 @@
    <property name="on_step" value=""/>
   </properties>
   <animation>
-   <frame tileid="128" duration="250"/>
-   <frame tileid="129" duration="250"/>
-   <frame tileid="130" duration="250"/>
-   <frame tileid="130" duration="250"/>
-   <frame tileid="130" duration="250"/>
-   <frame tileid="129" duration="250"/>
-   <frame tileid="128" duration="250"/>
-   <frame tileid="128" duration="250"/>
+   <frame tileid="128" duration="750"/>
+   <frame tileid="129" duration="500"/>
+   <frame tileid="130" duration="750"/>
   </animation>
  </tile>
  <tile id="129">
@@ -1215,14 +1195,9 @@
    <property name="on_step" value=""/>
   </properties>
   <animation>
-   <frame tileid="144" duration="250"/>
-   <frame tileid="145" duration="250"/>
-   <frame tileid="146" duration="250"/>
-   <frame tileid="146" duration="250"/>
-   <frame tileid="146" duration="250"/>
-   <frame tileid="145" duration="250"/>
-   <frame tileid="144" duration="250"/>
-   <frame tileid="144" duration="250"/>
+   <frame tileid="144" duration="750"/>
+   <frame tileid="145" duration="500"/>
+   <frame tileid="146" duration="750"/>
   </animation>
  </tile>
  <tile id="145">
@@ -2586,10 +2561,10 @@
    <object id="2" x="0" y="0" width="16" height="16"/>
   </objectgroup>
   <animation>
-   <frame tileid="176" duration="125"/>
-   <frame tileid="177" duration="125"/>
-   <frame tileid="178" duration="125"/>
-   <frame tileid="179" duration="125"/>
+   <frame tileid="304" duration="125"/>
+   <frame tileid="305" duration="125"/>
+   <frame tileid="306" duration="125"/>
+   <frame tileid="307" duration="125"/>
   </animation>
  </tile>
  <tile id="305">
@@ -2733,10 +2708,10 @@
    <object id="2" x="0" y="0" width="16" height="16"/>
   </objectgroup>
   <animation>
-   <frame tileid="192" duration="125"/>
-   <frame tileid="193" duration="125"/>
-   <frame tileid="194" duration="125"/>
-   <frame tileid="195" duration="125"/>
+   <frame tileid="320" duration="125"/>
+   <frame tileid="321" duration="125"/>
+   <frame tileid="322" duration="125"/>
+   <frame tileid="323" duration="125"/>
   </animation>
  </tile>
  <tile id="321">
@@ -2880,10 +2855,10 @@
    <object id="2" x="0" y="0" width="16" height="16"/>
   </objectgroup>
   <animation>
-   <frame tileid="208" duration="125"/>
-   <frame tileid="209" duration="125"/>
-   <frame tileid="210" duration="125"/>
-   <frame tileid="211" duration="125"/>
+   <frame tileid="336" duration="125"/>
+   <frame tileid="337" duration="125"/>
+   <frame tileid="338" duration="125"/>
+   <frame tileid="339" duration="125"/>
   </animation>
  </tile>
  <tile id="337">
@@ -3026,10 +3001,10 @@
    <object id="1" x="0" y="0" width="16" height="16"/>
   </objectgroup>
   <animation>
-   <frame tileid="224" duration="125"/>
-   <frame tileid="225" duration="125"/>
-   <frame tileid="226" duration="125"/>
-   <frame tileid="227" duration="125"/>
+   <frame tileid="352" duration="125"/>
+   <frame tileid="353" duration="125"/>
+   <frame tileid="354" duration="125"/>
+   <frame tileid="355" duration="125"/>
   </animation>
  </tile>
  <tile id="353">

@@ -166,6 +166,23 @@ held twice) then hidden, 96 frames (1.6 s) in all.
 a heart (`wSubtractHealthBuffer` += 4; health is in 1/8 hearts). Some pits
 (`OBJ_PHYSICS_PIT_WARP`) instead drop Link to the room below.
 
+## Enemy respawning
+
+**`LoadRoomEntities`** (`bank0.asm`) runs on every room load and first calls
+**`UpdateRecentRoomsList`** (`bank1.asm`). `wRecentRooms` holds the last 6
+rooms in the order they were first entered. A room already in the list isn't
+moved, so it's first-in first-out rather than least-recently-used.
+
+**`DidKillEnemy`** (`home/entities.asm`) sets a bit for the killed entity in
+`wEntitiesClearedRooms[room]`. Only the first 8 entities of a room (by load
+order) get a bit. When the room loads again, **`LoadEntityFromDefinition`**
+(`bank0.asm`) skips entities whose bit is set. Every other entity is created
+fresh from the room's definition, at its starting spot.
+
+When a room is pushed off the recent list, its `wEntitiesClearedRooms` entry
+is cleared. So killed enemies come back once you've entered 6 other rooms
+that weren't already in the list.
+
 ## Where this lives in the Godot project
 
 | Behaviour | Code |
@@ -178,6 +195,7 @@ a heart (`wSubtractHealthBuffer` += 4; health is in 1/8 hearts). Some pits
 | Boots sword | `hold()` and `HOLD_POSES` in `data/actors/items/sword.gd`; `_sync_run_sword` in `player.gd` |
 | Boots run speed | `RUN_SPEED` in `data/actors/player/player.gd` |
 | Boots bonk | `BONK_*` constants and `state_bonk` in `data/actors/player/player.gd`; `shake()` in `core/camera.gd` |
+| Enemy respawning | `RECENT_ROOMS_SIZE`, `respawn_enemies` and `_visit_room` in `core/map.gd`; called from `_on_camera_scroll_started` in `core/instance.gd` |
 | Pits | `is_pit` tile property (set in Tiled); `is_pit()` in `core/map.gd`; `PIT_*`/`FALL_*` constants, `_apply_pit` and `state_fall` in `player.gd` |
 
 ## Where the Godot version differs on purpose

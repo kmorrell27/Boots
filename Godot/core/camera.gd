@@ -94,7 +94,8 @@ func scroll_screen() -> void:
   set_physics_process(true)
 
 
-func world_to_grid(pos: Vector2) -> Vector2:
+# The room (screen) containing pos.
+static func world_to_grid(pos: Vector2) -> Vector2:
   return Vector2(floorf(pos.x / CELL_SIZE.x), floorf(pos.y / CELL_SIZE.y))
 
 

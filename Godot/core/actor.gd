@@ -3,6 +3,9 @@ class_name Actor
 extends CharacterBody2D
 
 signal on_hit
+# Emitted when the actor is killed or otherwise lost (drowned, fallen), but
+# not when it's simply removed, such as a room resetting its enemies.
+signal defeated
 
 static var SHADER: Shader = preload("res://data/vfx/actor.gdshader")
 static var DEATH_FX: SpriteFrames = preload("res://data/vfx/enemy_death.tres")
@@ -91,6 +94,7 @@ func state_bounce(_delta: float) -> void:
 func state_drown(_delta: float) -> void:
   Sound.play(DROWN_SFX)
   _oneshot_vfx(DROWN_VFX)
+  defeated.emit()
   queue_free()
 
 
@@ -152,6 +156,7 @@ func _set_hurt_flash(on: bool) -> void:
 func _die() -> void:
   Sound.play(preload("res://data/sfx/LA_Enemy_Die.wav"))
   _oneshot_vfx(DEATH_FX)
+  defeated.emit()
   queue_free()
 
 

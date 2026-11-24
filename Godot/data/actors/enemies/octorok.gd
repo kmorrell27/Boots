@@ -6,13 +6,6 @@ const ROK_PROJECTILE: PackedScene = preload("res://data/actors/items/rok.tscn")
 @export var wait1_time: float = 1.0
 @export var wait2_time: float = 1.0
 
-var original_position: Vector2
-
-
-func _enter_tree() -> void:
-  # This feels like something I should make a util
-  original_position = global_position
-
 
 func state_default(_delta: float) -> void:
   move_direction = _get_random_direction()
@@ -22,7 +15,6 @@ func state_default(_delta: float) -> void:
 func state_move(_delta: float) -> void:
   if is_on_wall():
     move_direction = -move_direction
-    original_position == global_position
 
   velocity = move_direction * speed
   move_and_slide()
