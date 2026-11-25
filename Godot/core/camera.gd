@@ -36,10 +36,6 @@ func _ready() -> void:
   await get_tree().physics_frame # takes 2 frames for tilemap entities to initialize
   await get_tree().physics_frame # make a signal for tilemap ready to await here
 
-  var player: Player = target as Player
-  if player:
-    scroll_completed.connect(player._on_scroll_completed)
-
   emit_signal("scroll_completed")
 
 

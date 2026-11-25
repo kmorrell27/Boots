@@ -28,6 +28,6 @@ func _draw() -> void:
     )
 
 
-func _on_player_health_change(_health: float) -> void:
-  health = _health
+func set_health(value: float) -> void:
+  health = value
   queue_redraw()

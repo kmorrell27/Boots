@@ -103,7 +103,11 @@ var stand_height: float = 0.0
 
 func _ready() -> void:
   super._ready()
+  add_to_group("player")
   ray.set_collision_mask_value(4, true) # Liftables
+  # NPCs: we bump into them and can talk to them.
+  set_collision_mask_value(5, true)
+  ray.set_collision_mask_value(5, true)
 
 
 func _physics_process(delta: float) -> void:
@@ -175,6 +179,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func hit(amount: float, pos: Vector2) -> void:
+  if scripted:
+    return
   # Taking damage makes you drop whatever you're holding
   if amount > 0 and carrying:
     if is_instance_valid(carrying):
@@ -197,6 +203,27 @@ func _change_state(new_state: Callable) -> void:
       charge_sword.queue_free()
     charge_sword = null
   super._change_state(new_state)
+
+
+# A cutscene can start mid-jump; put us back on the ground.
+func hold() -> void:
+  super.hold()
+  elevation = 0.0
+  jump_peaked = false
+  shadow.visible = false
+  push_timer = 0.0
+
+
+func _walk_animation() -> String:
+  return "Carry" if carrying else "Walk"
+
+
+func _show_idle() -> void:
+  if carrying:
+    _play_animation("Carry")
+    sprite.stop()
+  else:
+    super._show_idle()
 
 
 func state_rolling(_delta: float) -> void:
@@ -508,7 +535,8 @@ func _respawn() -> void:
   _change_state(state_default)
 
 
-func _on_scroll_completed() -> void:
+# Where a fall into a pit puts the player back. Set on entering each room.
+func remember_safe_position() -> void:
   last_safe_position = position
 
 
@@ -524,7 +552,8 @@ func _on_can_shoot_again() -> void:
   can_shoot_again = true
 
 
-# A: throw what we're holding, otherwise lift, otherwise drop a bomb.
+# A: throw what we're holding, otherwise talk, otherwise lift, otherwise
+# drop a bomb.
 func _on_a_pressed() -> void:
   if carrying:
     if is_instance_valid(carrying):
@@ -533,9 +562,22 @@ func _on_a_pressed() -> void:
     else:
       print_debug("Dealwiththis %s", carrying)
     carrying = null
+  elif _try_talk():
+    pass
   elif not _try_lift() and can_bomb_again:
     _use_item(bomb)
     can_bomb_again = false
+
+
+# Talks to the NPC in front of us. Returns whether we did.
+func _try_talk() -> bool:
+  if not ray.is_colliding():
+    return false
+  var npc: NPC = ray.get_collider() as NPC
+  if npc == null or not npc.can_talk():
+    return false
+  npc.interact(self)
+  return true
 
 
 # Lifts whatever Liftable is in front of us. Returns whether it did.
@@ -603,7 +645,8 @@ func _apply_pit(start: Vector2) -> void:
   var map: Map = get_parent() as Map
   var probe: Vector2 = global_position + PIT_PROBE_OFFSET
   var grounded: bool = (
-    elevation == 0
+    not scripted
+    and elevation == 0
     and current_state != state_jump
     and current_state != state_bonk
     and current_state != state_ledge_jump

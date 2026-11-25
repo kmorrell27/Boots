@@ -6,6 +6,8 @@ signal on_hit
 # Emitted when the actor is killed or otherwise lost (drowned, fallen), but
 # not when it's simply removed, such as a room resetting its enemies.
 signal defeated
+# Emitted when a walk_to() arrives (or gives up, see SCRIPT_STUCK_TIME).
+signal script_step_done
 
 static var SHADER: Shader = preload("res://data/vfx/actor.gdshader")
 static var DEATH_FX: SpriteFrames = preload("res://data/vfx/enemy_death.tres")
@@ -25,6 +27,12 @@ const PIT_FALL_SCALES: Array[float] = [1.0, 0.75, 0.5, 0.5]
 # Drift toward the pit's center during each step, in px/frame.
 const PIT_FALL_DRIFT: Array[float] = [6.0 / 16, 3.0 / 16, 1.0 / 16, 0.0]
 
+# A scripted walk that makes no headway for this long gives up, so a
+# cutscene can't hang on a wall.
+const SCRIPT_STUCK_TIME: float = 0.5
+# The physics layer each kind of actor's body is on.
+const BODY_LAYERS: Dictionary[String, int] = { "Player": 2, "Enemy": 3, "NPC": 5 }
+
 const DIRECTION_NAMES: Dictionary = {
   Vector2.LEFT: "Left",
   Vector2.RIGHT: "Right",
@@ -32,7 +40,7 @@ const DIRECTION_NAMES: Dictionary = {
   Vector2.DOWN: "Down",
 }
 
-@export_enum("Enemy", "Player") var actor_type: String
+@export_enum("Enemy", "Player", "NPC") var actor_type: String
 @export var speed: float = 70.0
 @export var hearts: float = 1.0
 @export var damage: float = 0.5
@@ -58,6 +66,12 @@ var ray: RayCast2D
 var is_defending: bool = false
 var _pit_fall_frames: int = 0
 var _pit_center: Vector2
+# Under a cutscene's control (see core/cutscene.gd): the actor ignores its
+# own input or AI and can't be hurt, and walk_to() and face() move it.
+var scripted: bool = false
+var _script_target: Vector2
+var _script_speed: float
+var _script_stuck_time: float = 0.0
 
 @onready var health: float = hearts
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -76,7 +90,7 @@ func _ready() -> void:
   add_child(ray)
 
   set_collision_layer_value(1, false)
-  set_collision_layer_value(2 if actor_type == "Player" else 3, true)
+  set_collision_layer_value(BODY_LAYERS[actor_type], true)
   add_to_group("actor")
 
 
@@ -171,13 +185,114 @@ func _try_fall_into_pit() -> bool:
 
 # Setup hit state and switch
 func hit(amount: float, pos: Vector2) -> void:
-  if current_state == state_pit_fall:
+  if scripted or current_state == state_pit_fall:
     return
   velocity = (position - pos).normalized() * KB_AMT
   health -= amount
   Sound.play(hit_sfx)
   emit_signal("on_hit", health)
   _change_state(state_hurt if amount > 0 else state_bounce)
+
+
+# -------------------
+# Cutscene control. A cutscene awaits these:
+#   await actor.walk_to(pos)
+# Call walk_to() without await to start a walk and carry on, for example to
+# move two actors at once.
+
+# Takes the actor over, standing still, until release().
+func hold() -> void:
+  scripted = true
+  velocity = Vector2.ZERO
+  _change_state(state_scripted_idle)
+
+
+# Hands the actor back to its own input or AI.
+func release() -> void:
+  if not scripted:
+    return
+  scripted = false
+  _change_state(state_default)
+
+
+# Walks in a straight line to target, a global position. Route around walls
+# with several calls.
+func walk_to(target: Vector2, walk_speed: float = speed) -> void:
+  scripted = true
+  _script_target = target
+  _script_speed = walk_speed
+  _script_stuck_time = 0.0
+  _change_state(state_scripted_walk)
+  # A frozen actor (one the room code hasn't woken) would never arrive and
+  # hang the cutscene. Say so and put it there instead.
+  if not is_physics_processing():
+    push_warning("%s is frozen; placing it at %s" % [name, target])
+    global_position = target
+    _change_state(state_scripted_idle)
+    return
+  await script_step_done
+
+
+# Turns to an orthogonal direction.
+func face(dir: Vector2) -> void:
+  move_direction = dir
+  _show_idle()
+
+
+# Turns to look at a global position, along the longer axis.
+func face_toward(pos: Vector2) -> void:
+  var to_pos: Vector2 = pos - global_position
+  if absf(to_pos.x) > absf(to_pos.y):
+    face(Vector2(signf(to_pos.x), 0))
+  elif to_pos.y != 0:
+    face(Vector2(0, signf(to_pos.y)))
+
+
+func state_scripted_idle(_delta: float) -> void:
+  _show_idle()
+
+
+func state_scripted_walk(delta: float) -> void:
+  var to_target: Vector2 = _script_target - global_position
+  var step: float = _script_speed * delta
+  if to_target.length() <= step:
+    global_position = _script_target
+    _finish_script_step()
+    return
+  velocity = to_target.normalized() * _script_speed
+  _update_sprite_direction(velocity)
+  var before: Vector2 = global_position
+  move_and_slide()
+  _play_animation(_walk_animation())
+  if global_position.distance_to(before) < step * 0.25:
+    _script_stuck_time += delta
+    if _script_stuck_time >= SCRIPT_STUCK_TIME:
+      push_warning("%s couldn't reach %s" % [name, _script_target])
+      _finish_script_step()
+  else:
+    _script_stuck_time = 0.0
+
+
+func _finish_script_step() -> void:
+  velocity = Vector2.ZERO
+  _change_state(state_scripted_idle)
+  script_step_done.emit()
+
+
+# The walk cycle for scripted walks.
+func _walk_animation() -> String:
+  return "Walk"
+
+
+# Standing still: the Stand animation if there is one, else the first frame
+# of the walk.
+func _show_idle() -> void:
+  var suffix: String = "Side" if move_direction.x != 0 else sprite_direction
+  if sprite.sprite_frames.has_animation("Stand" + suffix):
+    _play_animation("Stand")
+  else:
+    _play_animation(_walk_animation())
+  sprite.stop()
 
 
 # -------------------

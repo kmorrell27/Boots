@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="7">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="8">
  <editorsettings>
   <export target="../data/maps/Dungeon 1.tscn" format="tscn"/>
  </editorsettings>
@@ -113,5 +113,10 @@
   </object>
   <object id="5" template="Octorok.tx" x="696" y="616"/>
   <object id="6" template="Templates/Block.tx" x="584" y="648"/>
+  <object id="7" template="Templates/RoomClearKey.tx" name="OldManMeeting" x="632" y="508">
+   <properties>
+    <property name="resPath" value="res://data/cutscenes/old_man_meeting.tscn"/>
+   </properties>
+  </object>
  </objectgroup>
 </map>

@@ -1,4 +1,3 @@
-@tool
 @icon("res://editor/svg/Map.svg")
 class_name Map
 extends Node2D
@@ -14,27 +13,45 @@ enum Layer { STATIC, DYNAMIC }
 # (LADX's wRecentRooms; see docs/ladx_reference.md).
 const RECENT_ROOMS_SIZE: int = 6
 # Values of the `ledge` tile property: the way you jump off.
-const LEDGE_DIRECTIONS: Dictionary = {
+const LEDGE_DIRECTIONS: Dictionary[String, Vector2] = {
   "right": Vector2.RIGHT,
   "left": Vector2.LEFT,
   "up": Vector2.UP,
   "down": Vector2.DOWN,
 }
 
-# One entry per enemy placed in the map: an untouched copy to respawn from
-# ("template"), the enemy currently standing in for it ("live"), and whether
-# it's been defeated since its room last left the recent list ("cleared").
-var _enemy_spawns: Array[Dictionary] = []
+
+# One enemy as placed in the map.
+class EnemySpawn:
+  # An untouched copy to respawn from. Never enters the tree.
+  var template: Actor
+  # The enemy currently standing in for it, or null. Can be freed out from
+  # under us, so check is_instance_valid() before using it.
+  var live: Actor
+  # Defeated since its room last left the recent list.
+  var cleared: bool = false
+
+
+  func _init(p_template: Actor, p_live: Actor) -> void:
+    template = p_template
+    live = p_live
+
+
+var _enemy_spawns: Array[EnemySpawn] = []
 # Rooms in the order they were first entered. Re-entering a room already
 # listed doesn't move it, and the oldest drops off when a new one is added.
 var _recent_rooms: Array[Vector2] = []
+# The TileMapLayer children, found on first use. They don't change after
+# from_scene(), and tile queries run every physics frame per actor.
+var _layer_cache: Array[TileMapLayer] = []
+var _layers_found: bool = false
 
 
 func _notification(what: int) -> void:
   # The copies never enter the tree, so they have to be freed by hand.
   if what == NOTIFICATION_PREDELETE:
-    for spawn: Dictionary in _enemy_spawns:
-      (spawn.template as Node).free()
+    for spawn: EnemySpawn in _enemy_spawns:
+      spawn.template.free()
 
 
 # Remembers every enemy as placed, so rooms can bring them back. Call once,
@@ -43,11 +60,7 @@ func record_enemy_spawns() -> void:
   for child: Node in get_children():
     var actor: Actor = child as Actor
     if actor and actor.actor_type == "Enemy":
-      var spawn: Dictionary = {
-        "template": actor.duplicate(),
-        "live": actor,
-        "cleared": false,
-      }
+      var spawn: EnemySpawn = EnemySpawn.new(actor.duplicate() as Actor, actor)
       _enemy_spawns.append(spawn)
       actor.defeated.connect(_on_enemy_defeated.bind(spawn))
 
@@ -57,11 +70,10 @@ func record_enemy_spawns() -> void:
 # ones killed while the room has been on the recent list.
 func respawn_enemies(room: Vector2) -> void:
   _visit_room(room)
-  for spawn: Dictionary in _enemy_spawns:
-    var template: Actor = spawn.template
+  for spawn: EnemySpawn in _enemy_spawns:
     if _room_of_spawn(spawn) != room or spawn.cleared:
       continue
-    var fresh: Actor = template.duplicate()
+    var fresh: Actor = spawn.template.duplicate() as Actor
     fresh.defeated.connect(_on_enemy_defeated.bind(spawn))
     # Check before typing it: putting a freed node into an Actor variable is
     # an error in itself.
@@ -84,19 +96,19 @@ func _visit_room(room: Vector2) -> void:
   _recent_rooms.append(room)
   if _recent_rooms.size() > RECENT_ROOMS_SIZE:
     var evicted: Vector2 = _recent_rooms.pop_front()
-    for spawn: Dictionary in _enemy_spawns:
+    for spawn: EnemySpawn in _enemy_spawns:
       if _room_of_spawn(spawn) == evicted:
         spawn.cleared = false
 
 
-func _on_enemy_defeated(spawn: Dictionary) -> void:
+func _on_enemy_defeated(spawn: EnemySpawn) -> void:
   spawn.cleared = true
   # It frees itself right after this; don't keep a reference to it.
   spawn.live = null
 
 
-func _room_of_spawn(spawn: Dictionary) -> Vector2:
-  return GridCamera.world_to_grid(to_global((spawn.template as Actor).position))
+func _room_of_spawn(spawn: EnemySpawn) -> Vector2:
+  return GridCamera.world_to_grid(to_global(spawn.template.position))
 
 
 # The Map a physics collider belongs to: tile collisions report the
@@ -186,7 +198,10 @@ static func _extract_layers(map: Map, tile_map: TileMap, xform: Transform2D) -> 
 
 
 func on_step(actor: Actor) -> String:
-  var data: TileData = _layer_cell_data(Layer.STATIC, local_to_map(actor.position))
+  # Global: the actor may sit inside another node, like a cutscene.
+  var data: TileData = _layer_cell_data(
+    Layer.STATIC, local_to_map(to_local(actor.global_position))
+  )
 
   if data and _has_custom_data("on_step"):
     return data.get_custom_data("on_step")
@@ -218,15 +233,20 @@ func ledge_direction(global_pos: Vector2) -> Vector2:
 
 
 # The cell containing local_pos (in the map's own space), on the grid the
-# layers share.
+# layers share. A map with no layers has no grid, so this returns (0, 0).
 func local_to_map(local_pos: Vector2) -> Vector2i:
   var layer: TileMapLayer = _layer(Layer.STATIC)
+  if layer == null:
+    return Vector2i.ZERO
   return layer.local_to_map(layer.transform.affine_inverse() * local_pos)
 
 
-# The center of cell, in the map's own space.
+# The center of cell, in the map's own space. A map with no layers has no
+# grid, so this returns cell unchanged.
 func map_to_local(cell: Vector2i) -> Vector2:
   var layer: TileMapLayer = _layer(Layer.STATIC)
+  if layer == null:
+    return Vector2(cell)
   return layer.transform * layer.map_to_local(cell)
 
 
@@ -267,11 +287,12 @@ func _layer_cell_data(layer: Layer, cell: Vector2i) -> TileData:
 
 # The TileMapLayer children, in order.
 func _layers() -> Array[TileMapLayer]:
-  var layers: Array[TileMapLayer] = []
-  for child: Node in get_children():
-    if child is TileMapLayer:
-      layers.append(child as TileMapLayer)
-  return layers
+  if not _layers_found:
+    for child: Node in get_children():
+      if child is TileMapLayer:
+        _layer_cache.append(child as TileMapLayer)
+    _layers_found = true
+  return _layer_cache
 
 
 # The TileMapLayer for layer, or null if the map has fewer layers.

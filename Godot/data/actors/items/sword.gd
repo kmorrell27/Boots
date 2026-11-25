@@ -291,5 +291,5 @@ func _on_body_entered(body: Object) -> void:
     return
   var map: Map = Map.of(body)
   if map != null:
-    var cell: Vector2 = map.local_to_map(target_cell_position)
+    var cell: Vector2i = map.local_to_map(target_cell_position)
     map.slash(cell)

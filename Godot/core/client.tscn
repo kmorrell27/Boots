@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://crcsg16wnkjy8"]
+[gd_scene load_steps=3 format=3 uid="uid://crcsg16wnkjy8"]
 
 [ext_resource type="Script" uid="uid://yl7fgmtjiwtm" path="res://core/client.gd" id="1_7duwr"]
+[ext_resource type="PackedScene" uid="uid://ckrwsia15qv3g" path="res://core/dialog_box.tscn" id="2_dlgbx"]
 
 [node name="Client" type="Control"]
 layout_mode = 3
@@ -20,3 +21,14 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 stretch_shrink = 4
+
+[node name="Game" type="SubViewport" parent="Screen"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(256, 144)
+render_target_update_mode = 4
+
+[node name="DialogLayer" type="CanvasLayer" parent="Screen/Game"]
+layer = 2
+
+[node name="DialogBox" parent="Screen/Game/DialogLayer" instance=ExtResource("2_dlgbx")]

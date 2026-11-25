@@ -87,7 +87,7 @@ func _fall() -> void:
   collision.set_deferred("disabled", true)
 
 
-func _reset() -> void:
+func reset() -> void:
   position = original_position
   push_count = original_push_count
   old_position = position

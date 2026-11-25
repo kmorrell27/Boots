@@ -45,7 +45,7 @@ func _ready() -> void:
 
 # Called after every room change. Re-entering this room respawns its
 # enemies, so leaving halfway through a fight means starting the count over.
-func _reset() -> void:
+func reset() -> void:
   if not _cleared:
     _watch_enemies.call_deferred()
 
