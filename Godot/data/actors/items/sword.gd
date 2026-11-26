@@ -228,7 +228,6 @@ func hold(u: Actor) -> void:
   user = u
   actor_type = user.actor_type
   mode = Mode.HOLD
-  user.ray.add_exception(self)
   set_collision_mask_value(3 if actor_type == "Player" else 2, true)
   _physics_process(0)
 
@@ -241,7 +240,6 @@ func activate(u: Actor) -> void:
     player._change_state(player.state_swing)
   # on_hit passes the user's health, which queue_free doesn't take
   user.on_hit.connect(queue_free.unbind(1))
-  user.ray.add_exception(self)
   set_collision_mask_value(3 if actor_type == "Player" else 2, true)
   position = user.position
   if player != null:

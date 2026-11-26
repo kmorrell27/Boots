@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="8">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="9">
  <editorsettings>
   <export target="../data/maps/Dungeon 1.tscn" format="tscn"/>
  </editorsettings>
@@ -116,6 +116,11 @@
   <object id="7" template="Templates/RoomClearKey.tx" name="OldManMeeting" x="632" y="508">
    <properties>
     <property name="resPath" value="res://data/cutscenes/old_man_meeting.tscn"/>
+   </properties>
+  </object>
+  <object id="8" template="Templates/Block.tx" name="Bat" x="600" y="616">
+   <properties>
+    <property name="resPath" value="res://data/actors/enemies/bat/bat.tscn"/>
    </properties>
   </object>
  </objectgroup>

@@ -37,6 +37,9 @@ class EnemySpawn:
     live = p_live
 
 
+# The scene this map was loaded from, set by Instance. Things that remember
+# their state between visits (like LockedDoor) key it by this.
+var source_path: String = ""
 var _enemy_spawns: Array[EnemySpawn] = []
 # Rooms in the order they were first entered. Re-entering a room already
 # listed doesn't move it, and the oldest drops off when a new one is added.
@@ -248,6 +251,28 @@ func map_to_local(cell: Vector2i) -> Vector2:
   if layer == null:
     return Vector2(cell)
   return layer.transform * layer.map_to_local(cell)
+
+
+# The rooms the map's tiles cover, as one global rectangle on the camera's
+# grid. A map with no tiles gives an empty Rect2.
+func bounds() -> Rect2:
+  var area: Rect2 = Rect2()
+  var found: bool = false
+  for layer: TileMapLayer in _layers():
+    var used: Rect2i = layer.get_used_rect()
+    if used.size == Vector2i.ZERO:
+      continue
+    var tile_size: Vector2 = Vector2(layer.tile_set.tile_size)
+    var local: Rect2 = Rect2(Vector2(used.position) * tile_size, Vector2(used.size) * tile_size)
+    var global: Rect2 = layer.global_transform * local
+    area = area.merge(global) if found else global
+    found = true
+  if not found:
+    return Rect2()
+  # Out to whole rooms, so a pan never stops partway into a screen.
+  var first: Vector2 = GridCamera.world_to_grid(area.position)
+  var last: Vector2 = GridCamera.world_to_grid(area.end - Vector2.ONE)
+  return Rect2(first * GridCamera.CELL_SIZE, (last - first + Vector2.ONE) * GridCamera.CELL_SIZE)
 
 
 # Center of the tile containing global_pos, in global coordinates.

@@ -86,11 +86,11 @@
             "expandedObjectLayers": [
                 2
             ],
-            "scale": 0.368,
+            "scale": 1.6285,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 584.2391304347826,
-                "y": 963.3152173913043
+                "x": 649.0635554190974,
+                "y": 1600.5526558182378
             }
         }
     },
@@ -143,5 +143,6 @@
     "tileset.tileSize": {
         "height": 16,
         "width": 16
-    }
+    },
+    "tileset.type": 1
 }

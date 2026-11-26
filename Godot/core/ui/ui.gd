@@ -11,7 +11,7 @@ var hearts: Hearts
 func _init(p_target: Player) -> void:
   process_mode = Node.PROCESS_MODE_ALWAYS
   target = p_target
-  layer = 1
+  layer = 2
   hud = HUD.new()
   hearts = Hearts.new()
   # The player's health is only set once it's ready; it starts full.

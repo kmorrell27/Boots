@@ -68,7 +68,7 @@ var _body_layer: int = 0
 
 func _ready() -> void:
   set_collision_layer_value(1, false)
-  set_collision_layer_value(4, true) # "Liftable", seen by the player's ray
+  set_collision_layer_value(4, true) # "Liftable", what the player can lift
 
 
 func _physics_process(delta: float) -> void:
@@ -152,8 +152,6 @@ func can_be_lifted() -> bool:
 func lift(new_carrier: Actor) -> void:
   carrier = new_carrier
   carrier_sprite = new_carrier.sprite
-  # Don't block the carrier's own ray while it's overhead
-  carrier.ray.add_exception(self)
   _lift_start = body.global_position
   velocity = Vector2.ZERO
   # A solid object (like a pot) would trap its carrier
@@ -184,8 +182,6 @@ func _launch(new_velocity: Vector2, new_z_velocity: float) -> void:
 
 
 func _release_carrier() -> void:
-  if _carrier_valid():
-    carrier.ray.remove_exception(self)
   carrier = null
   carrier_sprite = null
 

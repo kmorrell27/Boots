@@ -2075,3 +2075,13 @@ order.
 Geeze it's November
 
 Let me figure out what items I landed on
+
+Okay I know it looks like I sort of bailed on this but actually over the past
+few days I've added a ton of systems and I think I had a revelation in the
+shower? So you have your four kids and you all agree to sneak into the hero
+museum at the beginning and the first dungeon doesn't quite have cutscenes but
+like the other kids are sort of looking around with you and there's dialog. And
+then anyway you find the sword but they get kidnapped! And then the first three
+dungeons are you rescuing your friends. After that you have all your main items
+and then you can have the chat with president Zelda and whatever. I love this
+plan!

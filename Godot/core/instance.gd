@@ -12,10 +12,16 @@ var camera: GridCamera
 
 func _init(map_path: String, p_player: Player, spawn_name: String = "Spawn") -> void:
   map = Map.from_scene((load(map_path) as PackedScene).instantiate())
+  map.source_path = map_path
   map.record_enemy_spawns()
-  var spawn: Node2D = map.get_node(spawn_name)
+  var spawn: Node2D = map.get_node_or_null(spawn_name)
   player = p_player
-  player.position = spawn.position
+  if spawn:
+    player.position = spawn.position
+  else:
+    # Lets maps without a spawn point still be loaded for testing.
+    push_warning("Map '%s' has no '%s' node; starting in the first room with tiles" % [map_path, spawn_name])
+    player.position = _first_room_center(map)
   camera = GridCamera.new()
   camera.target = player
   camera.scroll_started.connect(_on_camera_scroll_started)
@@ -30,6 +36,18 @@ func _ready() -> void:
   # Freeze everything now. The camera emits scroll_completed itself once the
   # map's objects have settled, which wakes up the starting room.
   _on_camera_scroll_started()
+
+
+# The middle of the room holding the top-left corner of the map's tiles, in
+# map coordinates. Falls back to the room at the origin for an empty map.
+static func _first_room_center(p_map: Map) -> Vector2:
+  var corner: Vector2 = Vector2.ZERO
+  for child: Node in p_map.get_children():
+    var layer: TileMapLayer = child as TileMapLayer
+    if layer and layer.get_used_rect().has_area():
+      corner = layer.transform * layer.map_to_local(layer.get_used_rect().position)
+      break
+  return GridCamera.world_to_grid(corner) * GridCamera.CELL_SIZE + GridCamera.CELL_SIZE / 2
 
 
 # Takes the player out of this instance so it survives this one being freed.

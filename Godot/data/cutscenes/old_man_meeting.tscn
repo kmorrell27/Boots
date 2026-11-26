@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://data/actors/npcs/old_man.tscn" id="1_oldman"]
+[ext_resource type="Script" path="res://data/cutscenes/old_man_meeting.gd" id="2_script"]
+
+[node name="OldManMeeting" type="Node2D"]
+
+[node name="OldMan" parent="." node_paths=PackedStringArray("cutscene") instance=ExtResource("1_oldman")]
+cutscene = NodePath("../Cutscene")
+
+[node name="Cutscene" type="Node" parent="."]
+script = ExtResource("2_script")
+
+[node name="Marks" type="Node2D" parent="."]
+
+[node name="Home" type="Marker2D" parent="Marks"]
+
+[node name="Spot" type="Marker2D" parent="Marks"]
+position = Vector2(32, 0)
+
+[node name="PlayerSpot" type="Marker2D" parent="Marks"]
+position = Vector2(32, 20)

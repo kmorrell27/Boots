@@ -32,6 +32,12 @@ const PIT_FALL_DRIFT: Array[float] = [6.0 / 16, 3.0 / 16, 1.0 / 16, 0.0]
 const SCRIPT_STUCK_TIME: float = 0.5
 # The physics layer each kind of actor's body is on.
 const BODY_LAYERS: Dictionary[String, int] = { "Player": 2, "Enemy": 3, "NPC": 5 }
+# Contact damage. Each side's hurtbox sits on its own layer and watches the
+# other's, as LADX checks overlapping boxes regardless of facing. The bodies
+# are solid to each other and never overlap, so a hurtbox is the body's
+# shape grown by HURTBOX_MARGIN px each side. NPCs have none.
+const HURTBOX_LAYERS: Dictionary[String, int] = { "Player": 6, "Enemy": 7 }
+const HURTBOX_MARGIN: float = 1.0
 
 const DIRECTION_NAMES: Dictionary = {
   Vector2.LEFT: "Left",
@@ -62,7 +68,7 @@ var sprite_direction: String:
   get:
     return DIRECTION_NAMES.get(move_direction, "Down")
 var charging: bool = false
-var ray: RayCast2D
+var hurtbox: Area2D
 var is_defending: bool = false
 var _pit_fall_frames: int = 0
 var _pit_center: Vector2
@@ -82,12 +88,7 @@ func _ready() -> void:
   sprite.material = ShaderMaterial.new()
   (sprite.material as ShaderMaterial).shader = SHADER
 
-  ray = RayCast2D.new()
-  ray.target_position = Vector2.ZERO
-  ray.hit_from_inside = true
-  ray.collide_with_areas = true
-  ray.set_collision_mask_value(3 if actor_type == "Player" else 2, true) # collides with entities
-  add_child(ray)
+  _make_hurtbox()
 
   set_collision_layer_value(1, false)
   set_collision_layer_value(BODY_LAYERS[actor_type], true)
@@ -163,7 +164,18 @@ func _move_on_ground() -> bool:
     if map and map.is_pit(probe):
       global_position = start
       return true
-  return is_on_wall()
+  return _blocked_head_on()
+
+
+# Whether this frame's move_and_slide() ran into something facing our
+# velocity. is_on_wall() alone is also true while sliding along a wall
+# we're flush against, which made walkers reverse every frame.
+func _blocked_head_on() -> bool:
+  var dir: Vector2 = velocity.normalized()
+  for i: int in get_slide_collision_count():
+    if get_slide_collision(i).get_normal().dot(dir) < -0.5:
+      return true
+  return false
 
 
 # A knocked-back enemy whose center is over a pit falls in.
@@ -177,6 +189,8 @@ func _try_fall_into_pit() -> bool:
   _pit_fall_frames = 0
   velocity = Vector2.ZERO
   collision.set_deferred("disabled", true)
+  if hurtbox:
+    hurtbox.set_deferred("monitorable", false)
   _change_state(state_pit_fall)
   sprite.speed_scale = pit_fall_anim_speed
   sprite.play()
@@ -358,41 +372,101 @@ func _get_random_direction() -> Vector2:
 
 
 func _check_collisions(push_timer: float = 0.0) -> void:
+  _touch_overlapping_actors()
+  _push_against_solids(push_timer)
   if velocity:
-    _aim_collision_probes(velocity.normalized())
+    _lean_collider(velocity.normalized())
+  _run_tile_trigger()
 
-  if not ray.is_colliding():
+
+# Calls the method named by the on_step property of the tile under us (such
+# as "drown" on deep water), if we have one.
+func _run_tile_trigger() -> void:
+  var map: Map = Map.containing(self)
+  if map == null:
     return
-  var other: Object = ray.get_collider()
-  var map: Map = Map.of(other)
-  if map:
-    var on_step: String = map.on_step(self)
-    if on_step and has_method(on_step):
-      call(on_step)
-  elif other is Actor:
-    _touch_actor(other as Actor)
-  elif other is LockedDoor:
-    (other as LockedDoor).maybe_unlock(self)
-  elif other is Block:
-    if push_timer >= 1:
+  var on_step: String = map.on_step(self)
+  if on_step and has_method(on_step):
+    call(on_step)
+
+
+# Doors and blocks we walked into this frame, facing them, as LADX
+# requires. Uses the last move_and_slide()'s contacts, so they're only ever
+# things actually touching us, never something behind them.
+func _push_against_solids(push_timer: float) -> void:
+  if velocity == Vector2.ZERO:
+    return
+  var seen: Array[Object] = []
+  for i: int in get_slide_collision_count():
+    var hit_info: KinematicCollision2D = get_slide_collision(i)
+    var other: Object = hit_info.get_collider()
+    if other in seen or hit_info.get_normal().dot(move_direction) >= -0.5:
+      continue
+    seen.append(other)
+    if other is LockedDoor:
+      (other as LockedDoor).maybe_unlock(self)
+    elif other is Block and push_timer >= 1:
       (other as Block).maybe_push(self)
 
 
-# Points the ray ahead of us and nudges the collider toward direction.
-func _aim_collision_probes(direction: Vector2) -> void:
-  var ray_offset: int = 2
-  var ray_length: int = 12
+# Shifts our collision shape 1 px toward direction, where there's room, so
+# the body leads slightly the way we're going.
+func _lean_collider(direction: Vector2) -> void:
   var collision_offset: int = 1
-
-  ray.position = direction * -ray_offset
-  ray.target_position = direction * ray_length
-
   if direction.x != 0 and collision.position.x != direction.x and not \
   test_move(transform, Vector2(direction.x, 0)):
     collision.position.x = direction.x * collision_offset
   if direction.y != 0 and collision.position.y != direction.y and not \
   test_move(transform, Vector2(0, direction.y)):
     collision.position.y = direction.y * collision_offset
+
+
+func _make_hurtbox() -> void:
+  if not HURTBOX_LAYERS.has(actor_type):
+    return
+  hurtbox = Area2D.new()
+  hurtbox.name = "Hurtbox"
+  hurtbox.collision_layer = 0
+  hurtbox.collision_mask = 0
+  hurtbox.set_collision_layer_value(HURTBOX_LAYERS[actor_type], true)
+  for other_type: String in HURTBOX_LAYERS:
+    if other_type != actor_type:
+      hurtbox.set_collision_mask_value(HURTBOX_LAYERS[other_type], true)
+  var shape_node: CollisionShape2D = CollisionShape2D.new()
+  shape_node.shape = _grown_shape(collision.shape, HURTBOX_MARGIN)
+  shape_node.position = collision.position
+  shape_node.rotation = collision.rotation
+  hurtbox.add_child(shape_node)
+  add_child(hurtbox)
+
+
+# A copy of shape grown by margin on every side.
+static func _grown_shape(shape: Shape2D, margin: float) -> Shape2D:
+  var grown: Shape2D = shape.duplicate()
+  if grown is RectangleShape2D:
+    (grown as RectangleShape2D).size += Vector2.ONE * margin * 2
+  elif grown is CircleShape2D:
+    (grown as CircleShape2D).radius += margin
+  elif grown is CapsuleShape2D:
+    (grown as CapsuleShape2D).radius += margin
+    (grown as CapsuleShape2D).height += margin * 2
+  else:
+    push_warning("Hurtbox can't grow a %s; using it as is" % shape.get_class())
+  return grown
+
+
+# Touches every opposing actor whose hurtbox overlaps ours.
+func _touch_overlapping_actors() -> void:
+  if hurtbox == null:
+    return
+  var state: Callable = current_state
+  for area: Area2D in hurtbox.get_overlapping_areas():
+    var other: Actor = area.get_parent() as Actor
+    if other:
+      _touch_actor(other)
+    # Hurt or bounced: one touch a frame.
+    if current_state != state:
+      return
 
 
 func _touch_actor(actor: Actor) -> void:

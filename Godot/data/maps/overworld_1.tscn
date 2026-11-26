@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dta318j2mo06g"]
+[gd_scene format=3 uid="uid://dta318j2mo06g"]
 
 [ext_resource type="Texture2D" uid="uid://c1wx4yysldr80" path="res://data/maps/overworld.png" id="1_mhlyr"]
 [ext_resource type="Script" uid="uid://br5fxmfnva28p" path="res://core/map.gd" id="2_0qegc"]
 [ext_resource type="PackedScene" uid="uid://cahkglhxjhhk5" path="res://core/spawn.tscn" id="3_vbdam"]
+[ext_resource type="Script" uid="uid://2hmad7ry6oei" path="res://core/weather.gd" id="4_wthr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ecyxb"]
 resource_name = "Overworld"
@@ -736,7 +737,7 @@ custom_data_layer_2/name = "is_exit"
 custom_data_layer_2/type = 1
 sources/0 = SubResource("TileSetAtlasSource_ecyxb")
 
-[node name="Overworld" type="TileMap"]
+[node name="Overworld" type="TileMap" unique_id=612373631]
 tile_set = SubResource("TileSet_pcakb")
 format = 2
 layer_0/name = "Static"
@@ -745,4 +746,10 @@ layer_1/name = "Dynamic"
 layer_1/tile_data = PackedInt32Array(5374035, 393216, 1, 5242968, 393216, 1, 5374040, 393216, 1, 5505112, 393216, 1, 5439578, 393216, 1, 5308506, 393216, 1, 5242972, 393216, 1, 5374044, 393216, 1, 5505116, 393216, 1, 5374050, 393216, 1, 5374053, 393216, 1, 5242984, 393216, 1, 5308522, 393216, 1, 5374056, 393216, 1, 5505128, 393216, 1, 5439594, 393216, 1, 4522101, 393216, 1, 4522099, 393216, 1, 4653171, 393216, 1, 4784243, 393216, 1, 4784245, 393216, 1, 4653173, 393216, 1, 4522108, 393216, 1, 4653180, 393216, 1, 4784252, 393216, 1)
 script = ExtResource("2_0qegc")
 
-[node name="Spawn" parent="." instance=ExtResource("3_vbdam")]
+[node name="Spawn" parent="." unique_id=1250564386 instance=ExtResource("3_vbdam")]
+
+[node name="Weather" type="Node" parent="." unique_id=1430668688]
+script = ExtResource("4_wthr")
+night = true
+lightning = true
+lightning_bolt = false

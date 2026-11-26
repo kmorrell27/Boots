@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://core/spawn.tscn" id="corespawn"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/bat/bat.tscn" id="dataactorsenemiesbatbat"]
 [ext_resource type="PackedScene" path="res://data/actors/enemies/octorok.tscn" id="dataactorsenemiesoctorok"]
 [ext_resource type="PackedScene" path="res://data/cutscenes/old_man_meeting.tscn" id="datacutscenesoldmanmeeting"]
 [ext_resource type="PackedScene" path="res://data/objects/block.tscn" id="dataobjectsblock"]
@@ -2900,3 +2901,6 @@ position = Vector2(584, 648)
 
 [node name="OldManMeeting" parent="." instance=ExtResource("datacutscenesoldmanmeeting")]
 position = Vector2(632, 508)
+
+[node name="Bat" parent="." instance=ExtResource("dataactorsenemiesbatbat")]
+position = Vector2(600, 616)

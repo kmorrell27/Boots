@@ -62,6 +62,12 @@ const SHIELD_OFFSETS: Dictionary = {
 }
 # Pressing any of these drops the shield.
 const ITEM_BUTTONS: Array[String] = ["a", "b", "x", "y", "l"]
+# What A can reach to talk or lift: a box INTERACT_REACH px long ahead of
+# our center, INTERACT_WIDTH px across, seeing Liftables (layer 4) and NPCs
+# (layer 5).
+const INTERACT_REACH: float = 10.0
+const INTERACT_WIDTH: float = 6.0
+const INTERACT_MASK: int = (1 << 3) | (1 << 4)
 
 var boots: PackedScene = preload("res://data/actors/items/boots.tscn")
 var bomb: PackedScene = preload("res://data/actors/items/bomb.tscn")
@@ -104,10 +110,8 @@ var stand_height: float = 0.0
 func _ready() -> void:
   super._ready()
   add_to_group("player")
-  ray.set_collision_mask_value(4, true) # Liftables
-  # NPCs: we bump into them and can talk to them.
+  # NPCs: we bump into them (and can talk to them, see _things_in_front).
   set_collision_mask_value(5, true)
-  ray.set_collision_mask_value(5, true)
 
 
 func _physics_process(delta: float) -> void:
@@ -569,28 +573,56 @@ func _on_a_pressed() -> void:
     can_bomb_again = false
 
 
-# Talks to the NPC in front of us. Returns whether we did.
+# Talks to the nearest NPC in front of us. Returns whether we did.
 func _try_talk() -> bool:
-  if not ray.is_colliding():
-    return false
-  var npc: NPC = ray.get_collider() as NPC
-  if npc == null or not npc.can_talk():
-    return false
-  npc.interact(self)
-  return true
+  for thing: Object in _things_in_front():
+    var npc: NPC = thing as NPC
+    if npc and npc.can_talk():
+      npc.interact(self)
+      return true
+  return false
 
 
-# Lifts whatever Liftable is in front of us. Returns whether it did.
+# Lifts the nearest Liftable in front of us. Returns whether it did.
 func _try_lift() -> bool:
-  if ray.is_colliding():
-    var other: Object = ray.get_collider()
-    var liftable: Liftable = other as Liftable
+  for thing: Object in _things_in_front():
+    var liftable: Liftable = thing as Liftable
     if liftable and liftable.can_be_lifted():
       _play_animation("Pull")
       carrying = liftable
       liftable.lift(self)
       return true
   return false
+
+
+# NPC bodies and Liftable areas in a short box ahead of us, the way we face,
+# nearest first. Asked only when A is pressed.
+func _things_in_front() -> Array[Object]:
+  var box: RectangleShape2D = RectangleShape2D.new()
+  box.size = (
+    Vector2(INTERACT_REACH, INTERACT_WIDTH) if move_direction.x != 0
+    else Vector2(INTERACT_WIDTH, INTERACT_REACH)
+  )
+  var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+  query.shape = box
+  query.transform = Transform2D(
+    0.0, global_position + move_direction * INTERACT_REACH / 2
+  )
+  query.collision_mask = INTERACT_MASK
+  query.collide_with_areas = true
+  query.exclude = [get_rid()]
+  var found: Array[Object] = []
+  for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 8):
+    found.append(hit.collider)
+  found.sort_custom(func(a: Object, b: Object) -> bool:
+    return _distance_to(a) < _distance_to(b)
+  )
+  return found
+
+
+func _distance_to(thing: Object) -> float:
+  var node: Node2D = thing as Node2D
+  return global_position.distance_to(node.global_position) if node else INF
 
 
 func _walk() -> void:
