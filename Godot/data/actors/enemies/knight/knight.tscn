@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://core/enemy.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/actors/enemies/behaviors/archer.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://data/actors/enemies/knight/knight.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0_0"]
@@ -75,6 +75,7 @@ actor_type = "Enemy"
 speed = 30.0
 hearts = 2.0
 damage = 1.0
+wait_time = 1.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_1")

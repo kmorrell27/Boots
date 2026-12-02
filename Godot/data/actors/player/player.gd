@@ -47,6 +47,7 @@ const SWORD_POKE_PUSH_FRAMES: int = 12
 # While poking, the sprite lunges this far toward a poke to the left or
 # right (LADX's wC13C). Up and down don't move.
 const SWORD_POKE_LUNGE: float = 3.0
+const ARROW_MAX_ACTIVE: int = 2
 const STEP_DOWN_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
 const TAP_DIRECTIONS: Dictionary = {
   "left": Vector2.LEFT,
@@ -81,7 +82,9 @@ var input_direction: Vector2 = Vector2.ZERO:
 var elevation: float = 0.0
 var jump_peaked: bool = false
 var last_safe_position: Vector2
-var can_shoot_again: bool = true
+# Arrows still flying. Up to ARROW_MAX_ACTIVE may be, as LADX's
+# ARROW_MAX_ACTIVE_COUNT; each one calls _on_arrow_done once when it lands.
+var arrows_in_flight: int = 0
 var can_bomb_again: bool = true
 var carrying: Liftable = null
 var push_timer: float = 0.0
@@ -105,6 +108,15 @@ var stand_height: float = 0.0
 
 @onready var shadow: Sprite2D = $Shadow
 @onready var shield_collider: CollisionShape2D = $ShieldCollider
+
+
+# Getting hit, as LADX's Link (see docs/ladx_reference.md, "Getting hit"):
+# knocked back at $14 (75 px/s) for 16 frames, 20 px, without control, and
+# invincible for 80 frames ($50) from the hit.
+func _init() -> void:
+  knockback_speed = 75.0
+  knockback_time = 16.0 / 60
+  invincible_time = 80.0 / 60
 
 
 func _ready() -> void:
@@ -484,9 +496,9 @@ func _show_swing_end() -> void:
 func state_arrow(_delta: float) -> void:
   if !Input.is_action_pressed("x"):
     sprite.stop()
-    if can_shoot_again:
+    if arrows_in_flight < ARROW_MAX_ACTIVE:
       _use_item(arrow)
-      can_shoot_again = false
+      arrows_in_flight += 1
     _change_state(state_default)
     return
   # Facing is locked while drawing the bow: move_direction isn't updated
@@ -552,8 +564,8 @@ func _clear_carrying_flag() -> void:
   carrying = null
 
 
-func _on_can_shoot_again() -> void:
-  can_shoot_again = true
+func _on_arrow_done() -> void:
+  arrows_in_flight = maxi(arrows_in_flight - 1, 0)
 
 
 # A: throw what we're holding, otherwise talk, otherwise lift, otherwise

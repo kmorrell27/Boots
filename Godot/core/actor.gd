@@ -14,8 +14,9 @@ static var DEATH_FX: SpriteFrames = preload("res://data/vfx/enemy_death.tres")
 static var DROWN_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Wade1.wav")
 static var DROWN_VFX: SpriteFrames = preload("res://data/vfx/drown.tres")
 static var LAND_SFX: AudioStreamWAV = preload("res://data/sfx/LA_Link_Land.wav")
-static var KB_TIME: float = 0.2
-static var KB_AMT: int = 100
+# Invincibility flashes the hurt palette on and off every 4 frames, as LADX
+# does with wInvincibilityCounter & 4.
+const INVINCIBLE_FLASH_FRAMES: int = 4
 
 # Enemies and pits, as in LADX (see docs/ladx_reference.md, "Other entities
 # and pits"). Walking, a pit is a wall; knocked back, an enemy falls in.
@@ -56,6 +57,15 @@ const DIRECTION_NAMES: Dictionary = {
 @export var pit_fall_delay: int = 8
 @export var pit_fall_anim_speed: float = 1.0
 
+# Getting hit (see docs/ladx_reference.md, "Getting hit"): knocked away from
+# the hit at knockback_speed for knockback_time, out of our own control,
+# then immune to further hits until invincible_time after the hit. These
+# are LADX's enemy values (sword recoil $30 for 10 frames, no invincibility
+# beyond that); the player sets its own in _init.
+var knockback_speed: float = 180.0
+var knockback_time: float = 10.0 / 60
+var invincible_time: float = 0.0
+var _invincible_left: float = 0.0
 var current_action_node: Action = null
 var current_state: Callable = state_default
 var last_state: Callable = state_default
@@ -97,6 +107,21 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
   _state_process(delta)
+  _update_invincibility(delta)
+
+
+func is_invincible() -> bool:
+  return _invincible_left > 0
+
+
+# Counts down invincibility, flashing meanwhile. Runs after the state, so it
+# also overrides state_hurt's steady flash.
+func _update_invincibility(delta: float) -> void:
+  if _invincible_left <= 0:
+    return
+  _invincible_left -= delta
+  var frames_left: int = ceili(_invincible_left * 60)
+  _set_hurt_flash(_invincible_left > 0 and frames_left & INVINCIBLE_FLASH_FRAMES != 0)
 
 
 func state_default(_delta: float) -> void:
@@ -109,7 +134,7 @@ func state_hurt(_delta: float) -> void:
   if _try_fall_into_pit():
     return
 
-  if elapsed_state_time > KB_TIME:
+  if elapsed_state_time > knockback_time:
     if health <= 0:
       _die()
     else:
@@ -122,7 +147,7 @@ func state_bounce(_delta: float) -> void:
   if _try_fall_into_pit():
     return
 
-  if elapsed_state_time > KB_TIME:
+  if elapsed_state_time > knockback_time:
     _change_state(state_default)
 
 
@@ -199,9 +224,11 @@ func _try_fall_into_pit() -> bool:
 
 # Setup hit state and switch
 func hit(amount: float, pos: Vector2) -> void:
-  if scripted or current_state == state_pit_fall:
+  if scripted or current_state == state_pit_fall or is_invincible():
     return
-  velocity = (position - pos).normalized() * KB_AMT
+  velocity = (position - pos).normalized() * knockback_speed
+  if amount > 0:
+    _invincible_left = invincible_time
   health -= amount
   Sound.play(hit_sfx)
   emit_signal("on_hit", health)

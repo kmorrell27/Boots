@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="9">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="112" height="45" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="38">
  <editorsettings>
   <export target="../data/maps/Dungeon 1.tscn" format="tscn"/>
  </editorsettings>
@@ -123,5 +123,34 @@
     <property name="resPath" value="res://data/actors/enemies/bat/bat.tscn"/>
    </properties>
   </object>
+  <object id="9" template="Templates/Spider.tx" x="120" y="216"/>
+  <object id="10" template="Templates/Skeleton.tx" x="88" y="200"/>
+  <object id="11" template="Templates/Frog.tx" x="216" y="216"/>
+  <object id="12" template="Templates/Ghost.tx" x="312" y="216"/>
+  <object id="13" template="Templates/Mole.tx" x="296" y="248"/>
+  <object id="14" template="Templates/Ghoul.tx" x="72" y="344"/>
+  <object id="15" template="Templates/Crab.tx" x="168" y="344"/>
+  <object id="16" template="Templates/Burrower.tx" x="56" y="376"/>
+  <object id="17" template="Templates/Rat.tx" x="344" y="392"/>
+  <object id="18" template="Templates/Snail.tx" x="648" y="360"/>
+  <object id="19" template="Templates/Slime.tx" x="56" y="520"/>
+  <object id="20" template="Templates/Knight.tx" x="136" y="488"/>
+  <object id="21" template="Templates/Snake.tx" x="168" y="520"/>
+  <object id="22" template="Templates/Wizard.tx" x="344" y="488"/>
+  <object id="23" template="Templates/Brute.tx" x="440" y="520"/>
+  <object id="24" template="Templates/Mummy.tx" x="968" y="472"/>
+  <object id="25" template="Templates/Crow.tx" x="1176" y="488"/>
+  <object id="26" template="Templates/Bat.tx" x="1464" y="536"/>
+  <object id="27" template="Templates/Slug.tx" x="1432" y="504"/>
+  <object id="28" template="Templates/Snake.tx" x="1752" y="504"/>
+  <object id="29" template="Templates/Brute.tx" x="1368" y="648"/>
+  <object id="30" template="Templates/Burrower.tx" x="1496" y="648"/>
+  <object id="31" template="Templates/Wizard.tx" x="1176" y="184"/>
+  <object id="32" template="Templates/Knight.tx" x="1464" y="216"/>
+  <object id="33" template="Templates/Slime.tx" x="1352" y="248"/>
+  <object id="34" template="Templates/Knight.tx" x="1368" y="184"/>
+  <object id="35" template="Templates/Snake.tx" x="1400" y="104"/>
+  <object id="36" template="Templates/Skeleton.tx" x="1368" y="328"/>
+  <object id="37" template="Templates/Wizard.tx" x="1480" y="328"/>
  </objectgroup>
 </map>

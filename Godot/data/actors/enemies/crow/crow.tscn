@@ -34,7 +34,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"FlySide",
-"speed": 8.0
+"speed": 7.5
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
@@ -46,7 +46,7 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_script")
 actor_type = "Enemy"
-speed = 80.0
+speed = 120.0
 hearts = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

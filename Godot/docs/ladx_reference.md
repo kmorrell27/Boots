@@ -384,6 +384,76 @@ so anything within 24 px on both axes is hit. The sword also runs
 `CheckStaticSwordCollision` at each step, cutting grass all the way round.
 No ledge jumps happen during a spin.
 
+## Getting hit
+
+**Link** (`src/code/entities/bank3.asm`, from `.jr_6D73` in the enemy
+collision handler):
+
+- Nothing happens while `wInvincibilityCounter` is nonzero.
+- A hit sets `wInvincibilityCounter` to `$50` (80 frames, 1.33 s). It counts
+  down once a frame (`bank0.asm`, `.normalFlow`), knockback included.
+- Knockback: `func_003_7565` with `a = $14` sets Link's speed to a vector
+  of length `$14` (1.25 px/frame, 75 px/s) pointing from the enemy to Link.
+  `wIgnoreLinkCollisionsCountdown = $10`: for 16 frames `func_002_44C2`
+  moves Link by that speed and skips his input (`pop af`), so 20 px with no
+  control.
+- While invincible, Link's palette swaps whenever `counter & 4` is set
+  (`home/animated_tiles.asm`, around `00:1D37`): he flashes every 4 frames.
+  He doesn't blink out.
+
+**Enemies hit by the sword** (`EnemyCollidedWithSword`, `bank3.asm`): recoil
+is `SWORD_RECOIL_DEFAULT` (`$30`, 3 px/frame, 180 px/s) away from Link
+(`ConfigureEntityRecoil`). `StartIgnoringHitsForEntity` sets the ignore-hits
+countdown to `$0A`, and `ApplyRecoilIfNeeded_03` moves the enemy at the
+recoil speed while it runs, so about 30 px over 10 frames.
+
+## Movement speeds
+
+Link walks at `$10` (60 px/s), and `$0C` (45 px/s) on each axis diagonally
+(`HorizontalIncrementForLinkPosition` / `VerticalIncrementForLinkPosition`,
+`bank2.asm`). Enemies (`src/code/entities/`, from their speed tables or the
+`a` passed to `ApplyVectorTowardsLink`):
+
+| LADX enemy | Speed | px/s | Ours |
+|---|---|---|---|
+| Octorok, Moblin (`RoamingEnemySpeedXPerDirection`) | `$08` | 30 | octorok, brute, knight |
+| Octorok rock, Moblin arrow | `$20` | 120 | rok, enemy arrow |
+| Link's arrow (`data_13AD` / `data_13B5`, `bank0.asm`; up to `ARROW_MAX_ACTIVE_COUNT` = 2 in the air): normal / Piece of Power | `$30` / `$40` | 180 / 240 | player arrow (180; no Piece of Power yet), 2 in the air (`ARROW_MAX_ACTIVE` in `player.gd`) |
+| Zol: inching / leap | `$04` / `$10` | 15 / 60 | slime (hops only) |
+| Leever | `$08` | 30 | burrower, mole |
+| Stalfos: walk / leap | `$08` / `$10` | 30 / 60 | skeleton (walk) |
+| Zombie | random `$05`–`$0C` | 19–45 | ghoul (30) |
+| Gibdo | `$08` | 30 | mummy |
+| Snake (Rope): walk / dash | `$08` / `$10` | 30 / 60 | snake (walk) |
+| Keese (circling, re-aimed every 10 frames) | up to `$0E` | 52.5 | bat |
+| Tektite: jump / toward Link | `$10` / `$14` | 60 / 75 | spider (60) |
+| Zora fireball | `$18` | 90 | fireball |
+| Ghini (accelerates to it, bounces around the room) | `$0C` | 45 | ghost (18, see below) |
+| Crow (see below) | up to `$20` | 120 | crow |
+| Sand Crab: sideways / vertical | `$10` / `$05` | 60 / 19 | crab (30 both ways) |
+
+## Crow
+
+`src/code/entities/06_crow.asm` (the Kanalet Castle crow's extras aside):
+
+- **Perched (state 0):** faces Link (`GetEntityXDistanceToLink`) and takes
+  off once he's within 24 px horizontally (`add $18`, `cp $30`) and 48 px
+  vertically (`add $30`, `cp $60`). It doesn't run
+  `DefaultEnemyDamageCollisionHandler` here, so it can't hurt or be hurt.
+- **Take off (state 1):** countdown `$22` (34 frames). Speed is cleared and
+  Z speed is `$08` (0.5 px/frame), so it rises about 17 px straight up.
+- **Dive (state 2):** countdown `$30` (48 frames). On every other frame it
+  gets a vector of length `$20` toward Link and moves each axis of its speed
+  1 (1/16 px/frame) toward it, starting from zero, so it accelerates into a
+  swoop rather than homing. It moves every frame and faces the way its X
+  speed points.
+- **Flight away (state 3):** the same steering, every 4th frame, toward the
+  vector pointing *away* from Link. It's cleared (not killed) once it's off
+  screen (`func_006_5E54`), so it's back when the room reloads.
+- It never checks the background, so it flies over walls. Its flap frame
+  changes every 8 frames, and it plays the boomerang sound
+  (`PlayBoomerangSfx`) while flying.
+
 ## Where this lives in the Godot project
 
 | Behaviour | Code |
@@ -405,6 +475,9 @@ No ledge jumps happen during a spin.
 | Ledges | `ledge` tile property (`up`/`down`/`left`/`right`, set in Tiled); `ledge_direction()` in `core/map.gd`; `LEDGE_*` constants, `_try_ledge_jump` and `state_ledge_jump` in `player.gd` |
 | Octorok rock (pop-off from walls and hits, removed offscreen) | `WALL_*` constants, `_pop_off` and `_physics_process` in `data/actors/items/rok.gd` |
 | Spin attack (charge, spin, hit box, turning) | `MAX_CHARGE`, `SPIN_*` constants, `_process_hold`, `spin()` and `_process_spin` in `data/actors/items/sword.gd`; `state_sword_charge`, `state_spin`, `hold_sword` and `face_spin` in `player.gd` |
+| Getting hit (knockback, invincibility, flashing) | `knockback_speed`, `knockback_time`, `invincible_time`, `INVINCIBLE_FLASH_FRAMES`, `hit()` and `_update_invincibility` in `core/actor.gd` (enemy values); the player's in `_init` of `player.gd` |
+| Crow (perch, take off, dive, flight away) | `data/actors/enemies/behaviors/diver.gd`; flap rate in `data/actors/enemies/crow/crow.tscn` |
+| Enemy speeds | `speed` in each scene under `data/actors/enemies/`, and in `ENEMIES` in `tools/enemies/slice_enemies.py` |
 | Sword poking (enemies, walls) | `POKE_FRAMES`, `POKE_POSES`, `strike_held`, `poke` and `poke_wall` in `sword.gd`; `SWORD_POKE_PUSH_FRAMES`, `SWORD_POKE_LUNGE`, `show_poke` and the wall check in `state_sword_charge` in `player.gd` |
 
 ## Where the Godot version differs on purpose
@@ -419,6 +492,7 @@ No ledge jumps happen during a spin.
   - fairy drops from pots
   - the boots' held sword cutting grass and bushes
   - the bonk's impact effect
+  - the crow's shadow and boomerang sound (no sound file yet)
   - pot-smash and bump sounds (no sound files for them yet)
   - the pit fall sound (no sound file yet), pit invincibility frames, and
     warp pits
@@ -432,8 +506,19 @@ No ledge jumps happen during a spin.
   - The step-off sound is `LA_Link_Land.wav` (no footstep sound file yet).
   - The crystal is hit by the sword, arrows and bomb blasts, with a 0.5 s
     cooldown. LADX's exact hit rules and timing weren't checked.
+- **Crow:** it's removed once it leaves its room rather than the screen,
+  which is the same thing with one-room screens.
+- **Getting hit:** enemies have no invincibility past their knockback.
+  Invincibility ignores every hit, projectiles included, but a projectile
+  still stops on an invincible player. Zero-damage bounces (shield) don't
+  start invincibility.
+- **Enemy speeds:** the ghost homes straight at the player through walls
+  rather than bouncing around the room like Ghini, so it keeps a slower
+  18 px/s. The crab walks at 30 px/s
+  both ways. Enemies with no LADX counterpart (frog, wizard, rat, slug,
+  snail) keep their own speeds.
 - **Enemy pit fall:** "knocked back" means the hurt or bounce state
-  (`KB_TIME`, 12 frames) rather than LADX's ignore-hits timer. Pits block
+  (`knockback_time`, 10 frames) rather than LADX's ignore-hits timer. Pits block
   walking with one probe 6 px ahead of the center. During the pre-fall
   delay the enemy stands still with its current animation sped up, instead
   of running its own handler. The shrink uses the enemy's own sprite. Only

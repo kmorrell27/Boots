@@ -64,7 +64,7 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_1xorg")
 actor_type = "Enemy"
-speed = 40.0
+speed = 30.0
 hearts = 0.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550522657]

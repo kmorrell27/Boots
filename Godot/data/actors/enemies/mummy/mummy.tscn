@@ -53,7 +53,7 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_script")
 actor_type = "Enemy"
-speed = 20.0
+speed = 30.0
 hearts = 2.0
 damage = 1.0
 

@@ -1,8 +1,26 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="PackedScene" path="res://core/spawn.tscn" id="corespawn"]
 [ext_resource type="PackedScene" path="res://data/actors/enemies/bat/bat.tscn" id="dataactorsenemiesbatbat"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/brute/brute.tscn" id="dataactorsenemiesbrutebrute"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/burrower/burrower.tscn" id="dataactorsenemiesburrowerburrower"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/crab/crab.tscn" id="dataactorsenemiescrabcrab"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/crow/crow.tscn" id="dataactorsenemiescrowcrow"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/frog/frog.tscn" id="dataactorsenemiesfrogfrog"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/ghost/ghost.tscn" id="dataactorsenemiesghostghost"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/ghoul/ghoul.tscn" id="dataactorsenemiesghoulghoul"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/knight/knight.tscn" id="dataactorsenemiesknightknight"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/mole/mole.tscn" id="dataactorsenemiesmolemole"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/mummy/mummy.tscn" id="dataactorsenemiesmummymummy"]
 [ext_resource type="PackedScene" path="res://data/actors/enemies/octorok.tscn" id="dataactorsenemiesoctorok"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/rat/rat.tscn" id="dataactorsenemiesratrat"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/skeleton/skeleton.tscn" id="dataactorsenemiesskeletonskeleton"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/slime/slime.tscn" id="dataactorsenemiesslimeslime"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/slug/slug.tscn" id="dataactorsenemiesslugslug"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/snail/snail.tscn" id="dataactorsenemiessnailsnail"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/snake/snake.tscn" id="dataactorsenemiessnakesnake"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/spider/spider.tscn" id="dataactorsenemiesspiderspider"]
+[ext_resource type="PackedScene" path="res://data/actors/enemies/wizard/wizard.tscn" id="dataactorsenemieswizardwizard"]
 [ext_resource type="PackedScene" path="res://data/cutscenes/old_man_meeting.tscn" id="datacutscenesoldmanmeeting"]
 [ext_resource type="PackedScene" path="res://data/objects/block.tscn" id="dataobjectsblock"]
 [ext_resource type="PackedScene" path="res://data/objects/locked_door.tscn" id="dataobjectslockeddoor"]
@@ -2904,3 +2922,90 @@ position = Vector2(632, 508)
 
 [node name="Bat" parent="." instance=ExtResource("dataactorsenemiesbatbat")]
 position = Vector2(600, 616)
+
+[node name="Spider" parent="." instance=ExtResource("dataactorsenemiesspiderspider")]
+position = Vector2(120, 216)
+
+[node name="Skeleton" parent="." instance=ExtResource("dataactorsenemiesskeletonskeleton")]
+position = Vector2(88, 200)
+
+[node name="Frog" parent="." instance=ExtResource("dataactorsenemiesfrogfrog")]
+position = Vector2(216, 216)
+
+[node name="Ghost" parent="." instance=ExtResource("dataactorsenemiesghostghost")]
+position = Vector2(312, 216)
+
+[node name="Mole" parent="." instance=ExtResource("dataactorsenemiesmolemole")]
+position = Vector2(296, 248)
+
+[node name="Ghoul" parent="." instance=ExtResource("dataactorsenemiesghoulghoul")]
+position = Vector2(72, 344)
+
+[node name="Crab" parent="." instance=ExtResource("dataactorsenemiescrabcrab")]
+position = Vector2(168, 344)
+
+[node name="Burrower" parent="." instance=ExtResource("dataactorsenemiesburrowerburrower")]
+position = Vector2(56, 376)
+
+[node name="Rat" parent="." instance=ExtResource("dataactorsenemiesratrat")]
+position = Vector2(344, 392)
+
+[node name="Snail" parent="." instance=ExtResource("dataactorsenemiessnailsnail")]
+position = Vector2(648, 360)
+
+[node name="Slime" parent="." instance=ExtResource("dataactorsenemiesslimeslime")]
+position = Vector2(56, 520)
+
+[node name="Knight" parent="." instance=ExtResource("dataactorsenemiesknightknight")]
+position = Vector2(136, 488)
+
+[node name="Snake" parent="." instance=ExtResource("dataactorsenemiessnakesnake")]
+position = Vector2(168, 520)
+
+[node name="Wizard" parent="." instance=ExtResource("dataactorsenemieswizardwizard")]
+position = Vector2(344, 488)
+
+[node name="Brute" parent="." instance=ExtResource("dataactorsenemiesbrutebrute")]
+position = Vector2(440, 520)
+
+[node name="Mummy" parent="." instance=ExtResource("dataactorsenemiesmummymummy")]
+position = Vector2(968, 472)
+
+[node name="Crow" parent="." instance=ExtResource("dataactorsenemiescrowcrow")]
+position = Vector2(1176, 488)
+
+[node name="Bat" parent="." instance=ExtResource("dataactorsenemiesbatbat")]
+position = Vector2(1464, 536)
+
+[node name="Slug" parent="." instance=ExtResource("dataactorsenemiesslugslug")]
+position = Vector2(1432, 504)
+
+[node name="Snake" parent="." instance=ExtResource("dataactorsenemiessnakesnake")]
+position = Vector2(1752, 504)
+
+[node name="Brute" parent="." instance=ExtResource("dataactorsenemiesbrutebrute")]
+position = Vector2(1368, 648)
+
+[node name="Burrower" parent="." instance=ExtResource("dataactorsenemiesburrowerburrower")]
+position = Vector2(1496, 648)
+
+[node name="Wizard" parent="." instance=ExtResource("dataactorsenemieswizardwizard")]
+position = Vector2(1176, 184)
+
+[node name="Knight" parent="." instance=ExtResource("dataactorsenemiesknightknight")]
+position = Vector2(1464, 216)
+
+[node name="Slime" parent="." instance=ExtResource("dataactorsenemiesslimeslime")]
+position = Vector2(1352, 248)
+
+[node name="Knight" parent="." instance=ExtResource("dataactorsenemiesknightknight")]
+position = Vector2(1368, 184)
+
+[node name="Snake" parent="." instance=ExtResource("dataactorsenemiessnakesnake")]
+position = Vector2(1400, 104)
+
+[node name="Skeleton" parent="." instance=ExtResource("dataactorsenemiesskeletonskeleton")]
+position = Vector2(1368, 328)
+
+[node name="Wizard" parent="." instance=ExtResource("dataactorsenemieswizardwizard")]
+position = Vector2(1480, 328)
